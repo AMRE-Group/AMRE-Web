@@ -597,6 +597,106 @@ section.hvid{padding-top:clamp(28px,3vw,40px)}
 })();
 </script>
 
+<!-- NEWSLETTER (The AMRE Edition) — same signup as /newsletter/, posts via amre-newsletter.js to AMRE MailerLite -->
+<style>
+.hnl{background:var(--bone);padding:clamp(56px,7vw,96px) 0}
+.hnl .hnl-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hnl .hnl-eb{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#b07d00;margin:0 0 14px}
+.hnl h2{font-family:var(--serif);font-weight:300;color:var(--dark);font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 20px}
+.hnl h2 em{font-style:italic;color:#b07d00}
+.hnl .hnl-lead{font-size:1.06rem;line-height:1.65;color:var(--ink-2);max-width:52ch;margin:0 0 26px}
+.hnl .hnl-row{display:flex;gap:10px;max-width:560px;margin-bottom:14px}
+.hnl .hnl-row input{flex:1;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-family:var(--sans);font-size:.95rem;color:var(--ink);background:#fff}
+.hnl .hnl-row input:focus{outline:none;border-color:var(--clay-dk)}
+.hnl .hnl-lbl{font-size:.8rem;font-weight:600;color:var(--ink-2);margin:0 0 8px}
+.hnl .hnl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.hnl .hnl-chip{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font:600 .82rem var(--sans);color:var(--dark);background:#fff;cursor:pointer}
+.hnl .hnl-chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.hnl .hnl-btn{display:block;width:100%;max-width:560px;border:0;border-radius:999px;padding:16px 22px;font:700 .95rem var(--sans);color:var(--ink);background:linear-gradient(135deg,#ffce5e,#ffc13c 60%,#e6a800);box-shadow:0 10px 24px -10px rgba(230,168,0,.8);cursor:pointer}
+.hnl .hnl-btn:disabled{opacity:.65;cursor:wait}
+.hnl .hnl-micro{font-size:.76rem;color:var(--mute);margin:12px 0 0}
+.hnl .hnl-micro a{color:var(--mute)}
+.hnl .hnl-err{display:none;font-size:.82rem;color:#b3261e;margin:-4px 0 10px}
+.hnl .hnl-ok{background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:28px;max-width:560px}
+.hnl .hnl-ok h3{font-family:var(--serif);font-weight:400;color:var(--dark);font-size:1.8rem;margin:0 0 8px}
+.hnl .hnl-ok p{color:var(--ink-2);margin:0 0 16px}
+.hnl .hnl-ok a{font-weight:600;color:var(--dark);margin-right:18px}
+.hnl .hnl-issue{background:#fff;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(23,19,16,.38);transform:rotate(1.2deg)}
+.hnl .hnl-ih{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:4px solid;border-image:linear-gradient(90deg,#ffce5e,#ffc13c,#e6a800) 1}
+.hnl .hnl-ih img{height:17px;width:auto}
+.hnl .hnl-ih span{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:#999;font-weight:700}
+.hnl .hnl-im{height:250px;background:#1c3d31 url(/assets/img/photos/properties-hero-sunset.webp) center/cover;position:relative}
+.hnl .hnl-im b{position:absolute;left:22px;bottom:20px;color:#fff;font:700 1.9rem/0.98 var(--sans);letter-spacing:-.03em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hnl .hnl-toc{padding:6px 22px 14px}
+.hnl .hnl-toc div{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line-2)}
+.hnl .hnl-toc div:last-child{border-bottom:0}
+.hnl .hnl-toc i{font-style:normal;font-family:var(--serif);color:#b07d00;font-size:1.1rem;min-width:26px}
+.hnl .hnl-toc span{font-family:var(--serif);color:var(--dark);font-size:1.05rem}
+@media(max-width:900px){.hnl .hnl-grid{grid-template-columns:1fr}.hnl .hnl-row{flex-direction:column}.hnl .hnl-issue{transform:none}}
+</style>
+<section class="hnl" id="newsletter">
+  <div class="wrap">
+    <div class="hnl-grid">
+      <div class="reveal">
+        <p class="hnl-eb">The AMRE Edition &middot; Once a month</p>
+        <h2>Los Angeles real estate,<br><em>and everything else<br>that matters.</em></h2>
+        <p class="hnl-lead">A monthly email from Michael Abraham and Ania De Pourbaix: new and private listings, the Los Angeles market by the numbers, and the neighborhoods, openings and spots that make this city worth it.</p>
+        <form id="hnlForm" novalidate>
+          <div class="hnl-row">
+            <input type="text" name="first" placeholder="First name" autocomplete="given-name" aria-label="First name">
+            <input type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required>
+          </div>
+          <p class="hnl-err" id="hnlErr">Please enter a valid email address.</p>
+          <p class="hnl-lbl">I&rsquo;m mostly interested in&hellip;</p>
+          <div class="hnl-chips" role="group" aria-label="Interest">
+            <button type="button" class="hnl-chip">Buying</button>
+            <button type="button" class="hnl-chip">Selling</button>
+            <button type="button" class="hnl-chip">Investing</button>
+            <button type="button" class="hnl-chip">Just watching</button>
+          </div>
+          <button type="submit" class="hnl-btn" id="hnlBtn">Subscribe &rarr;</button>
+          <p class="hnl-micro">One email a month &middot; Unsubscribe anytime &middot; <a href="/privacy-policy/">We never share your email</a></p>
+        </form>
+        <div class="hnl-ok" id="hnlOk" hidden>
+          <h3 id="hnlOkH">You&rsquo;re in.</h3>
+          <p>Your first edition lands at the start of next month. In the meantime:</p>
+          <a href="/private-exclusives/">Private exclusives &rarr;</a>
+          <a href="/home-valuation/">Your home&rsquo;s value &rarr;</a>
+        </div>
+      </div>
+      <div class="hnl-issue reveal" aria-hidden="true">
+        <div class="hnl-ih"><img src="/assets/img/logos/amre-black.svg" alt=""><span>Inside every edition</span></div>
+        <div class="hnl-im"><b>New on<br>the market</b></div>
+        <div class="hnl-toc">
+          <div><i>01</i><span>New &amp; private listings</span></div>
+          <div><i>02</i><span>The market, by the numbers</span></div>
+          <div><i>03</i><span>The architect&rsquo;s take</span></div>
+          <div><i>04</i><span>A neighborhood worth knowing</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('hnlForm');if(!f)return;
+  var err=document.getElementById('hnlErr'),btn=document.getElementById('hnlBtn'),interest='';
+  var chips=f.querySelectorAll('.hnl-chip');
+  Array.prototype.forEach.call(chips,function(c){c.addEventListener('click',function(){Array.prototype.forEach.call(chips,function(o){o.classList.remove('on');});c.classList.add('on');interest=c.textContent;});});
+  function reset(msg){btn.disabled=false;btn.textContent='Subscribe →';err.textContent=msg;err.style.display='block';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=f.email.value.trim(),first=f.first.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){err.textContent='Please enter a valid email address.';err.style.display='block';return;}
+    err.style.display='none';btn.disabled=true;btn.textContent='Sending…';
+    if(!window.amreNewsletterSubmit){reset('Please try again in a moment.');return;}
+    window.amreNewsletterSubmit({email:email,first:first,interest:interest,source:'amre.group/ (homepage section)'}).then(function(){
+      f.hidden=true;document.getElementById('hnlOk').hidden=false;if(first)document.getElementById('hnlOkH').textContent='You’re in, '+first+'.';
+    }).catch(function(){reset('Something went wrong. Please try again or text (323) 719-8585.');});
+  });
+})();
+</script>
+
 <!-- REVIEWS -->
 <section class="rev" id="reviews">
   <div class="wrap">
