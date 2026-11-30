@@ -148,6 +148,10 @@
         return;
       }
 
+      // Forms with data-ml-form="<MailerLite form id>" also subscribe the visitor to
+      // AMRE MailerLite (account 2758902). Runs alongside EmailJS; never blocks the lead.
+      mailerliteSubscribe(form);
+
       // User auto-reply, then internal lead notification
       emailjs.send(EMAILJS_SERVICE_ID, tpl.user, params)
         .then(function(){ return emailjs.send(EMAILJS_SERVICE_ID, tpl.lead, params); })
@@ -184,6 +188,25 @@
           if (errorEl) errorEl.classList.add('is-visible');
         });
     });
+  }
+
+  function mailerliteSubscribe(form){
+    var id = form.dataset.mlForm;
+    if (!id || typeof fetch === 'undefined' || typeof URLSearchParams === 'undefined') return;
+    function v(n){ var el = form.querySelector('[name="' + n + '"]'); return el ? (el.value || '').trim() : ''; }
+    var email = v('email');
+    if (!email) return;
+    var body = new URLSearchParams();
+    body.append('fields[email]', email);
+    if (v('first_name')) body.append('fields[name]', v('first_name'));
+    if (v('last_name'))  body.append('fields[last_name]', v('last_name'));
+    if (v('phone'))      body.append('fields[phone]', v('phone'));
+    body.append('ml-submit', '1');
+    body.append('anticsrf', 'true');
+    fetch('https://assets.mailerlite.com/jsonp/2758902/forms/' + encodeURIComponent(id) + '/subscribe', { method: 'POST', body: body })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if (!j || j.success === false) console.warn('AMRE form: MailerLite rejected', j); })
+      .catch(function(e){ console.warn('AMRE form: MailerLite error', e); });
   }
 
   function init(){
