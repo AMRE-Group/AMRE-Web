@@ -1,7 +1,7 @@
 /* AMRE newsletter — "The AMRE Edition" signup pop-up + shared submit handler.
    Loaded site-wide by amre-chrome.js. The /newsletter/ page reuses window.amreNewsletterSubmit.
-   Signups go to the team inbox via the EmailJS contact lead-alert template
-   until the AMRE MailerLite account is connected. */
+   Signups go to AMRE MailerLite (group "AMRE: Newsletter - Website signup") plus an EmailJS
+   lead alert to the team inbox. */
 (function () {
   'use strict';
   if (window.__amreNl) return;
@@ -25,8 +25,26 @@
     document.head.appendChild(s);
   }
 
-  /* Shared submit: {email, first, interest, source} -> Promise */
-  window.amreNewsletterSubmit = function (d) {
+  /* MailerLite (AMRE account 2758902): embedded form "amre.group newsletter (site popup + /newsletter)"
+     -> group "AMRE: Newsletter - Website signup". Public form endpoint, no API key on the page. */
+  var ML_URL = 'https://assets.mailerlite.com/jsonp/2758902/forms/205506935460464017/subscribe';
+
+  function mailerliteSubscribe(d) {
+    var body = new URLSearchParams();
+    body.append('fields[email]', d.email);
+    if (d.first) body.append('fields[name]', d.first);
+    body.append('ml-submit', '1');
+    body.append('anticsrf', 'true');
+    return fetch(ML_URL, { method: 'POST', body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || j.success === false) throw new Error('mailerlite rejected: ' + JSON.stringify((j && j.errors) || j));
+        return j;
+      });
+  }
+
+  /* Team alert via EmailJS (kept so Michael & Ania still see each signup). */
+  function teamAlert(d) {
     return new Promise(function (resolve, reject) {
       ensureEmailJS(function () {
         if (!window.emailjs) return reject(new Error('emailjs unavailable'));
@@ -39,12 +57,25 @@
           interest: d.interest || 'Not specified', source: d.source || ('amre.group' + path),
           optin_detail: 'Newsletter opt-in via ' + (d.source || path) + ' on ' + new Date().toISOString()
         };
-        emailjs.send(SERVICE, TEAM, p).then(function () {
-          save({ sub: 1 });
-          dl({ event: 'newsletter_signup', form_source: p.source, interest: p.interest });
-          resolve();
-        }, reject);
+        emailjs.send(SERVICE, TEAM, p).then(resolve, reject);
       });
+    });
+  }
+
+  /* Shared submit: {email, first, interest, source} -> Promise.
+     Succeeds when MailerLite takes the signup; if MailerLite fails, the team alert alone still counts. */
+  window.amreNewsletterSubmit = function (d) {
+    var src = d.source || ('amre.group' + path);
+    var alert = teamAlert(d).then(function () { return true; }, function () { return false; });
+    return mailerliteSubscribe(d).then(
+      function () { return 'mailerlite'; },
+      function (e) {
+        try { console.warn('AMRE newsletter: MailerLite failed, team alert only', e); } catch (x) {}
+        return alert.then(function (ok) { if (!ok) throw e; return 'alert-only'; });
+      }
+    ).then(function (via) {
+      save({ sub: 1 });
+      dl({ event: 'newsletter_signup', form_source: src, interest: d.interest || 'Not specified', signup_via: via });
     });
   };
 
