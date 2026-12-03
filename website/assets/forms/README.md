@@ -219,6 +219,22 @@ Lead notifications go to `michael.abraham@compass.com`. Reply-to is set to the v
 | `/home-valuation/` | valuation | Full valuation page |
 | `/properties/fruitland-401/` | contact + property | Auto-prepends address to lead message |
 
+## Spam traps (added 2026-12-03)
+
+`forms.js` applies three traps to every form it wires. No markup changes are needed.
+
+| Trap | Rule |
+|---|---|
+| Honeypot | A text input (`name="amre_ref_note"`) is injected off-screen with `tabindex="-1"`, `autocomplete="off"` and `aria-hidden`. Any value in it = spam. |
+| Time trap | Submitted less than 3 seconds after the form was wired = spam. |
+| Links | Two or more links (`http://`, `https://` or `www.`) across `message` and `notes` = spam. |
+
+A trapped submission sees the normal success state. Nothing is sent to EmailJS, nothing goes to MailerLite, and `lead_submit` is not pushed. A `form_spam_blocked` event (with `spam_trap`: `honeypot`, `too_fast` or `links`) is pushed to `dataLayer` instead, so blocked submissions can be counted. Nothing in GTM listens for it yet.
+
+`lead_submit` is pushed once per form, only after both EmailJS sends resolve.
+
+These traps cover only forms with `data-amre-form`. Pages with their own inline EmailJS handler (the home page off-market pop-up, the market report gates, `/private-exclusives/`, `/exclusive-report/`, `/get-started/`) are not covered.
+
 ## Adding a new form type
 
 1. Create both templates in the EmailJS dashboard (lead + auto-reply).

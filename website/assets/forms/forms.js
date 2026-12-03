@@ -5,6 +5,9 @@
    - Source via data-source="amre.group/path/"
    - Property context (listing pages) via data-property="123 Main St"
    - Wires chip selectors, validation, and dual-send EmailJS pattern
+   - Spam traps on every form (added 2026-12-03): injected honeypot, 3-second
+     time trap, and a 2+ links check on the message. A trapped submission sees
+     the normal success state but nothing is sent and no lead is counted.
    - Requires EmailJS SDK (@emailjs/browser@4) loaded before this script
    ════════════════════════════════════════════════════════════════════ */
 
@@ -110,8 +113,56 @@
     return true;
   }
 
+  // ── Spam traps ──
+  // 1. Honeypot: a text input people never see or reach. Bots fill it.
+  // 2. Time trap: submitted under 3 seconds after the form was wired.
+  // 3. Content: two or more links in the message / notes.
+  // A trapped submission is shown the normal success state, but it is never
+  // sent to EmailJS or MailerLite and never counted as a lead.
+  var HP_NAME     = 'amre_ref_note';   // neutral name: browsers do not autofill it
+  var MIN_FILL_MS = 3000;
+  var MAX_LINKS   = 1;                 // 2 or more links in the message = spam
+  var LINK_RE     = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+  var hpSeq = 0;
+
+  function addHoneypot(form){
+    if (form.querySelector('[data-amre-hp]')) return;
+    var id = 'amre-hp-' + (++hpSeq);
+    var wrap = document.createElement('div');
+    wrap.setAttribute('data-amre-hp', '');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden';
+    wrap.innerHTML =
+      '<label for="' + id + '">Leave this field empty</label>' +
+      '<input type="text" id="' + id + '" name="' + HP_NAME + '" tabindex="-1" autocomplete="off" aria-hidden="true" value="">';
+    form.appendChild(wrap);
+  }
+
+  function countLinks(text){
+    var m = (text || '').match(LINK_RE);
+    return m ? m.length : 0;
+  }
+
+  // Returns '' for a real submission, or the name of the trap it tripped.
+  function spamReason(form, renderedAt){
+    var hp = form.querySelector('[name="' + HP_NAME + '"]');
+    if (hp && (hp.value || '').trim() !== '') return 'honeypot';
+    if ((Date.now() - renderedAt) < MIN_FILL_MS) return 'too_fast';
+    var links = 0;
+    ['message', 'notes'].forEach(function(n){
+      var el = form.querySelector('[name="' + n + '"]');
+      if (el) links += countLinks(el.value);
+    });
+    if (links > MAX_LINKS) return 'links';
+    return '';
+  }
+
   // ── Submit ──
   function wireSubmit(form){
+    // Never wire the same form twice (a second copy of this script on the page
+    // would otherwise double every send and every lead_submit).
+    if (form.getAttribute('data-amre-wired') === '1') return;
+
     var type = form.dataset.formType || 'contact';
     var tpl  = TEMPLATES[type];
     if (!tpl) { console.error('AMRE form: unknown type "' + type + '"'); return; }
@@ -121,10 +172,50 @@
     var errorEl   = form.querySelector('.amre-error');
     var successEl = form.parentElement && form.parentElement.querySelector('.amre-success');
 
+    form.setAttribute('data-amre-wired', '1');
+    addHoneypot(form);
+    var renderedAt = Date.now();   // time trap starts when the form is wired
+    var sending = false;           // a send is in flight
+    var finished = false;          // success state already shown
+
+    function showSuccess(){
+      form.style.display = 'none';
+      if (successEl) {
+        successEl.classList.add('is-visible');
+        try {
+          var rect = successEl.getBoundingClientRect();
+          window.scrollTo({ top: window.scrollY + rect.top - 100, behavior: 'smooth' });
+        } catch(_){}
+      }
+    }
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      if (sending || finished) return;
       if (!validate(form)) return;
 
+      // Spam: look like a normal success, send nothing, count nothing.
+      var trap = spamReason(form, renderedAt);
+      if (trap) {
+        finished = true;
+        if (btn) btn.disabled = true;
+        if (btnText) btnText.textContent = 'Sending…';
+        if (errorEl) errorEl.classList.remove('is-visible');
+        // Not a lead. A separate event so blocked spam can be counted, never lead_submit.
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'form_spam_blocked',
+            form_type: type,
+            form_source: form.dataset.source || '',
+            spam_trap: trap
+          });
+        } catch(_){}
+        setTimeout(showSuccess, 900);
+        return;
+      }
+
+      sending = true;
       btn.disabled = true;
       if (btnText) {
         if (!btnText.dataset.original) btnText.dataset.original = btnText.textContent;
@@ -143,6 +234,7 @@
       if (typeof emailjs === 'undefined') {
         console.error('AMRE form: EmailJS SDK not loaded');
         if (errorEl) errorEl.classList.add('is-visible');
+        sending = false;
         btn.disabled = false;
         if (btnText && btnText.dataset.original) btnText.textContent = btnText.dataset.original;
         return;
@@ -156,14 +248,12 @@
       emailjs.send(EMAILJS_SERVICE_ID, tpl.user, params)
         .then(function(){ return emailjs.send(EMAILJS_SERVICE_ID, tpl.lead, params); })
         .then(function(){
-          form.style.display = 'none';
-          if (successEl) {
-            successEl.classList.add('is-visible');
-            try {
-              var rect = successEl.getBoundingClientRect();
-              window.scrollTo({ top: window.scrollY + rect.top - 100, behavior: 'smooth' });
-            } catch(_){}
-          }
+          // Both EmailJS sends resolved: this is a real lead. The `finished` flag
+          // keeps lead_submit to exactly one push per form.
+          if (finished) return;
+          finished = true;
+          sending = false;
+          showSuccess();
           // ── Analytics: push lead_submit to dataLayer. GTM (GTM-TM5NWVRD) is now
           //    installed site-wide and its "Lead Submit" trigger (Custom Event,
           //    event name lead_submit) fans this out to GA4, Google Ads conversion,
@@ -183,6 +273,7 @@
         })
         .catch(function(err){
           console.error('AMRE form: EmailJS error', err);
+          sending = false;
           btn.disabled = false;
           if (btnText && btnText.dataset.original) btnText.textContent = btnText.dataset.original;
           if (errorEl) errorEl.classList.add('is-visible');
