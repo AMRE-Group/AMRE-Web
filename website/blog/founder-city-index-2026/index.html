@@ -35,7 +35,7 @@
 
 
 .fci{background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.fci .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.fci .fci-wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .fci .col{max-width:680px;margin-inline:auto}
 .fci .wide{max-width:1000px;margin-inline:auto}
 .fci h1,.fci h2,.fci h3{font-family:var(--serif);font-weight:300;text-wrap:balance;margin:0;letter-spacing:-.03em}
@@ -46,8 +46,8 @@
 .fci h2 em,.fci h3 em{color:var(--accent)}
 .fci p{margin:0}
 .fci .num{font-variant-numeric:tabular-nums}
-.fci .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0}
-.fci .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold-dk);flex:none}
+.fci .fci-eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0}
+.fci .fci-eyebrow::before{content:"";width:28px;height:1px;background:var(--gold-dk);flex:none}
 .fci .pill{display:inline-flex;align-items:center;gap:8px;font:600 14px/20px var(--sans);padding:12px 22px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer}
 .fci .pill.gold{background:var(--gold);color:var(--on-gold)}
 .fci .pill.gold:hover{background:var(--gold-dk)}
@@ -56,18 +56,18 @@
 .fci .pill:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 
-.fci .hero{background:var(--hero);color:var(--hero-ink)}
+.fci .fci-hero{background:var(--hero);color:var(--hero-ink)}
 .fci .mast{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;flex-wrap:wrap}
 .fci .mark{font-weight:700;font-size:21px;letter-spacing:.02em}
 .fci .mast span:last-child{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--hero-mute)}
-.fci .hero-in{padding-block:clamp(36px,7vw,84px) 0;display:flex;flex-direction:column;gap:26px}
-.fci .hero .eyebrow{color:var(--hero-mute)}
-.fci .hero .eyebrow::before{background:var(--gold)}
-.fci .hero h1{max-width:15em}
-.fci .hero h1 em{color:var(--gold)}
-.fci .hero h1 .q{display:block;margin-top:.12em}
+.fci .fci-hero-in{padding-block:clamp(36px,7vw,84px) 0;display:flex;flex-direction:column;gap:26px}
+.fci .fci-hero .fci-eyebrow{color:var(--hero-mute)}
+.fci .fci-hero .fci-eyebrow::before{background:var(--gold)}
+.fci .fci-hero h1{max-width:15em}
+.fci .fci-hero h1 em{color:var(--gold)}
+.fci .fci-hero h1 .q{display:block;margin-top:.12em}
 .fci .stand{font-size:clamp(17px,2.1vw,20px);line-height:1.55;color:var(--hero-mute);max-width:36em}
-.fci .cta{display:flex;flex-wrap:wrap;gap:12px}
+.fci .fci-cta{display:flex;flex-wrap:wrap;gap:12px}
 .fci .byline{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--hero-mute)}
 .fci .elev{margin-top:clamp(20px,4vw,44px)}
 .fci .elev svg{display:block;width:100%;height:auto}
@@ -82,9 +82,9 @@
 
 
 .fci section{padding-block:clamp(56px,8vw,96px) 0}
-.fci .prose{display:flex;flex-direction:column;gap:20px}
-.fci .prose p{color:var(--ink-2)}
-.fci .prose p b{color:var(--ink)}
+.fci .fci-prose{display:flex;flex-direction:column;gap:20px}
+.fci .fci-prose p{color:var(--ink-2)}
+.fci .fci-prose p b{color:var(--ink)}
 .fci .big{font-family:var(--serif);font-weight:300;font-size:clamp(22px,3vw,29px);line-height:1.35;letter-spacing:-.02em;color:var(--ink)!important}
 .fci .big em{color:var(--accent)}
 .fci .pull{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(24px,3.6vw,36px);line-height:1.22;letter-spacing:-.02em;color:var(--accent);border-left:2px solid var(--gold-dk);padding-left:22px;margin-block:8px}
@@ -220,8 +220,8 @@
 .fci .sl output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .fci .sl input{width:100%;min-width:0;accent-color:var(--gold)}
 .fci .live{display:flex;flex-direction:column;gap:10px;min-width:0}
-.fci .live .eyebrow{color:var(--hero-mute)}
-.fci .live .eyebrow::before{background:var(--gold)}
+.fci .live .fci-eyebrow{color:var(--hero-mute)}
+.fci .live .fci-eyebrow::before{background:var(--gold)}
 .fci .live ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .fci .live li{display:grid;grid-template-columns:28px 1fr 64px 44px;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--hero-line);font-size:15px}
 .fci .live li .r{font-family:var(--serif);font-style:italic;font-weight:300;font-size:20px;color:var(--gold)}
@@ -232,8 +232,8 @@
 
 .fci .verdict{background:var(--hero);color:var(--hero-ink);margin-top:clamp(64px,9vw,110px);padding-block:clamp(56px,9vw,110px)}
 .fci .verdict .col{display:flex;flex-direction:column;gap:20px}
-.fci .verdict .eyebrow{color:var(--hero-mute)}
-.fci .verdict .eyebrow::before{background:var(--gold)}
+.fci .verdict .fci-eyebrow{color:var(--hero-mute)}
+.fci .verdict .fci-eyebrow::before{background:var(--gold)}
 .fci .verdict h2{font-size:clamp(32px,5.4vw,58px)}
 .fci .verdict h2 em{color:var(--gold)}
 .fci .verdict p{font-size:18px;line-height:1.6;color:var(--hero-mute)}
@@ -247,15 +247,15 @@
 .fci h2{font-size:clamp(30px,5.2vw,56px);line-height:.98}
 .fci h3{font-size:18px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 .fci h1 em,.fci h2 em,.fci h3 em{font-style:normal;font-weight:300}
-.fci .eyebrow{font-family:var(--serif);font-weight:700;letter-spacing:.22em}
-.fci .eyebrow::before{width:36px;height:3px}
+.fci .fci-eyebrow{font-family:var(--serif);font-weight:700;letter-spacing:.22em}
+.fci .fci-eyebrow::before{width:36px;height:3px}
 .fci .mark{font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:-.02em}
-.fci .hero h1{max-width:none;display:flex;flex-direction:column;gap:.1em;font-size:clamp(34px,9.6vw,108px);line-height:.86}
-.fci .hero h1 .kick{font-weight:300;font-size:.3em;line-height:1.2;letter-spacing:.02em;color:var(--hero-ink)}
-.fci .hero h1 .kick strong{font-weight:900;color:var(--gold)}
-.fci .hero h1 .stack{display:flex;flex-direction:column}
-.fci .hero h1 .stack b{font-weight:900;overflow-wrap:normal}
-.fci .hero h1 .stack b:nth-child(even){color:var(--gold)}
+.fci .fci-hero h1{max-width:none;display:flex;flex-direction:column;gap:.1em;font-size:clamp(34px,9.6vw,108px);line-height:.86}
+.fci .fci-hero h1 .kick{font-weight:300;font-size:.3em;line-height:1.2;letter-spacing:.02em;color:var(--hero-ink)}
+.fci .fci-hero h1 .kick strong{font-weight:900;color:var(--gold)}
+.fci .fci-hero h1 .stack{display:flex;flex-direction:column}
+.fci .fci-hero h1 .stack b{font-weight:900;overflow-wrap:normal}
+.fci .fci-hero h1 .stack b:nth-child(even){color:var(--gold)}
 .fci .byline,.fci .board div{font-family:var(--serif)}
 .fci .pill{font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
 .fci .big{font-family:var(--sans);font-weight:500;letter-spacing:-.015em}
@@ -328,8 +328,8 @@
 .fci .opts button:focus-visible{outline:2px solid var(--gold-dk);outline-offset:2px}
 .fci .opts button[aria-checked="true"]{background:var(--hero);border-color:var(--hero);color:var(--hero-ink);font-weight:600}
 .fci .match{background:var(--hero);color:var(--hero-ink);border-radius:6px;padding:clamp(18px,3vw,26px);display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);min-width:0}
-.fci .match .eyebrow{color:var(--hero-mute)}
-.fci .match .eyebrow::before{background:var(--gold)}
+.fci .match .fci-eyebrow{color:var(--hero-mute)}
+.fci .match .fci-eyebrow::before{background:var(--gold)}
 .fci .match ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .fci .match li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--hero-line)}
 .fci .match li .r{font-family:var(--serif);font-weight:900;font-size:40px;line-height:.9;letter-spacing:-.05em;color:var(--gold);grid-row:1 / 3}
@@ -355,15 +355,15 @@
 .fci #lamap .bn{fill:var(--on-gold);font:800 10px var(--serif);text-anchor:middle}
 .fci #lamap .sea{fill:var(--hero-mute);font:700 10px var(--serif);letter-spacing:.3em}
 .fci .hoods{display:flex;flex-direction:column;border-top:4px solid var(--ink)}
-.fci .hood{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
-@media (max-width:640px){.fci .hood{grid-template-columns:minmax(0,1fr)}}
-.fci .hood .k{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.01em}
-.fci .hood .k svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.fci .hood .v{display:flex;flex-direction:column;gap:8px;min-width:0}
-.fci .hood ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
-.fci .hood li{font-family:var(--serif);font-weight:900;font-size:18px;line-height:1.2;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.fci .hood li i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:0;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.fci .hood p{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:620px}
+.fci .fci-hood{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+@media (max-width:640px){.fci .fci-hood{grid-template-columns:minmax(0,1fr)}}
+.fci .fci-hood .k{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.01em}
+.fci .fci-hood .k svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fci .fci-hood .v{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fci .fci-hood ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.fci .fci-hood li{font-family:var(--serif);font-weight:900;font-size:18px;line-height:1.2;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.fci .fci-hood li i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:0;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fci .fci-hood p{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:620px}
 .fci .ask-band{background:var(--hero);color:var(--hero-ink);border-radius:6px;padding:clamp(20px,4vw,36px);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
 .fci .ask-band div{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 320px}
 .fci .ask-band b{font-family:var(--serif);font-weight:900;font-size:clamp(20px,3vw,28px);line-height:1.05;text-transform:uppercase;letter-spacing:-.03em}
@@ -428,10 +428,12 @@
 }
 
 
-.fci .hero{--tokyo:url(img/tokyo.jpg)}
-.fci .hero{position:relative;background:linear-gradient(90deg,rgba(22,51,40,.95) 0%,rgba(22,51,40,.82) 42%,rgba(22,51,40,.38) 100%),linear-gradient(0deg,rgba(22,51,40,.96) 0%,rgba(22,51,40,0) 38%),var(--tokyo) center 38%/cover no-repeat,var(--hero)}
-.fci .hero .photo-cap{position:absolute;right:16px;bottom:64px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-@media (max-width:640px){.fci .hero{background:linear-gradient(0deg,rgba(22,51,40,.92),rgba(22,51,40,.7)),var(--tokyo) 70% 40%/cover no-repeat,var(--hero)}.fci .hero .photo-cap{display:none}}
+.fci .fci-hero{--tokyo:url(img/tokyo.jpg)}
+.fci .fci-hero{position:relative;background:linear-gradient(90deg,rgba(22,51,40,.95) 0%,rgba(22,51,40,.82) 42%,rgba(22,51,40,.38) 100%),linear-gradient(0deg,rgba(22,51,40,.96) 0%,rgba(22,51,40,0) 38%),var(--tokyo) center 38%/cover no-repeat,var(--hero)}
+.fci .fci-hero .photo-cap{position:absolute;right:16px;bottom:64px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+@media (max-width:640px){.fci .fci-hero{background:linear-gradient(0deg,rgba(22,51,40,.92),rgba(22,51,40,.7)),var(--tokyo) 70% 40%/cover no-repeat,var(--hero)}.fci .fci-hero .photo-cap{display:none}}
+
+.fci .fci-hero-in{padding-top:clamp(120px,16vw,170px)}
 
 .fci .snav{top:var(--fci-top,0px);transition:top .3s}
 
@@ -441,13 +443,13 @@
 <div id="amre-nav"><nav class="amre-static-nav" aria-label="Site" hidden><ul><li><a href="/">Home</a></li><li><a href="/buyers/">Buy</a></li><li><a href="/sellers/">Sell</a></li><li><a href="/cash-and-flow/">Cash &amp; Flow investing</a></li><li><a href="/westside/">Westside neighborhoods</a></li><li><a href="/beach-cities/">Beach Cities</a></li><li><a href="/market-reports/">Market reports</a></li><li><a href="/blog/">Journal</a></li><li><a href="/architectural-homes/">Architect realtor</a></li><li><a href="/about/">About AMRE</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div>
 
 <article class="fci" itemscope itemtype="https://schema.org/BlogPosting">
-<div class="hero" id="top">
-  <div class="wrap"><div class="wide">
-    <div class="hero-in">
-      <p class="eyebrow">Cities · The 2026 index</p>
+<div class="fci-hero" id="top">
+  <div class="fci-wrap"><div class="wide">
+    <div class="fci-hero-in">
+      <p class="fci-eyebrow">Cities · The 2026 index</p>
       <h1 itemprop="headline" aria-label="Where do the creatives, entrepreneurs, founders, adventurers and explorers go to live? Which city?"><span class="kick" aria-hidden="true">Where do the</span><span class="stack" aria-hidden="true"><b>Creatives</b><b>Entrepreneurs</b><b>Founders</b><b>Adventurers</b><b>Explorers</b></span><span class="kick" aria-hidden="true">go to live? <strong>Which city?</strong></span></h1>
       <p class="stand">Somewhere you can start a company in the morning, be on a trail by five, and eat very well afterward. We went looking for it across 34 cities, eleven criteria and six continents. Nine of the eleven scores come from published rankings and data. All of them are on the page, and you can overrule every one.</p>
-      <div class="cta"><a class="pill gold" href="#result">See the ranking <span aria-hidden="true">→</span></a><a class="pill ghost" href="#quiz">Find your city</a></div>
+      <div class="fci-cta"><a class="pill gold" href="#result">See the ranking <span aria-hidden="true">→</span></a><a class="pill ghost" href="#quiz">Find your city</a></div>
       <p class="byline"><span>By Michael Abraham</span><span>December 2, 2026</span><span>9 minute read</span></p>
     </div>
     <div class="elev" aria-hidden="true">
@@ -472,17 +474,17 @@
 
 <div class="snav" id="snav"><div class="snav-in"><a class="mark" href="#top" aria-label="Back to top">Index</a><nav class="toc" id="toc" aria-label="In this article"><a href="#answer">The answer</a><a href="#quiz">Quiz</a><a href="#criteria">Criteria</a><a href="#sources">Sources</a><a href="#result">Ranking</a><a href="#compare">Compare</a><a href="#map">Map</a><a href="#scores">All scores</a><a href="#stress">Stress test</a><a href="#bias">Draft against data</a><a href="#weights">Your weights</a><a href="#verdict">Verdict</a><a href="#losangeles">Los&nbsp;Angeles guide</a></nav></div></div>
 
-<section class="wrap" id="answer" style="padding-top:clamp(40px,6vw,64px)">
+<section class="fci-wrap" id="answer" style="padding-top:clamp(40px,6vw,64px)">
   <div class="wide figure" style="margin-top:0">
-    <p class="eyebrow">The short answer</p>
+    <p class="fci-eyebrow">The short answer</p>
     <h2>Three cities, <em>three different promises</em></h2>
     <div class="podium" id="podium"></div>
     <p class="cap">That is the podium. The rest of this piece is where the numbers come from, why the gaps are smaller than you think, what happened to the author's home town, and where you can change the result.</p>
   </div>
 </section>
 
-<section class="wrap" id="quiz"><div class="col prose">
-  <p class="eyebrow">Find your city</p>
+<section class="fci-wrap" id="quiz"><div class="col fci-prose">
+  <p class="fci-eyebrow">Find your city</p>
   <h2><span class="s">That is our answer.</span><em>What is yours?</em></h2>
   <p>Six questions. Your answers set the weights, and the same scores are re-ranked for you. There are no wrong answers, only expensive ones.</p>
 </div>
@@ -490,7 +492,7 @@
   <div class="quiz">
     <div class="qs" id="qs"></div>
     <aside class="match" aria-live="polite">
-      <p class="eyebrow" id="qhead">Your match</p>
+      <p class="fci-eyebrow" id="qhead">Your match</p>
       <ol id="qres"></ol>
       <p class="status" id="qstatus"></p>
       <div class="acts"><button type="button" class="gold" id="qshare">Copy my result</button><button type="button" id="quse">Open in the sliders</button><button type="button" id="qreset">Start over</button></div>
@@ -499,8 +501,8 @@
   </div>
 </div></section>
 
-<section class="wrap"><div class="col prose">
-  <p class="eyebrow">The person we ranked for</p>
+<section class="fci-wrap"><div class="col fci-prose">
+  <p class="fci-eyebrow">The person we ranked for</p>
   <h2><span class="s">You want to build something.</span><em>You also want a life.</em></h2>
   <p class="big">Most city rankings pick one or the other. The startup lists send you to wherever the money is. The lifestyle lists send you to a beach with slow internet.</p>
   <p>This index is for the person who refuses the trade. You are starting a company, a studio, a label or a practice. You want capital, talent and an industry that buys what you make within reach. You also want an ocean or a mountain close enough to use on a weekday, streets worth walking, a table worth booking, and a city whose name does half your introduction for you.</p>
@@ -508,28 +510,28 @@
   <p class="pull">A great city is one where the work is serious and the Tuesday evening is too.</p>
 </div></section>
 
-<section class="wrap"><div class="col prose">
-  <p class="eyebrow">A confession</p>
+<section class="fci-wrap"><div class="col fci-prose">
+  <p class="fci-eyebrow">A confession</p>
   <h2><span class="s">I live in Los&nbsp;Angeles.</span><em>So I let the data decide.</em></h2>
   <p>I live in Los&nbsp;Angeles and I sell real estate here. In the first draft of this index I set every score myself, and Los&nbsp;Angeles finished first. That is the result you would expect from me, which was a reason to distrust it.</p>
   <p>So this version replaces my judgment with published data wherever data exists. Nine of the eleven criteria now come from outside sources, including Startup Genome, WIPO, Nature Index, Brand Finance, Resonance, the Global Power City Index, the MICHELIN Guide, IQAir, Numbeo and InterNations. On those numbers Los&nbsp;Angeles finishes fourth, in a near tie with Paris and San&nbsp;Francisco.</p>
   <p>One more thing, in the open. The first sourced version put Los&nbsp;Angeles sixth, and I asked what the data was missing. Three things went in after that: casual restaurants, how easy a city is to settle into, and cost of living. The first two help Los&nbsp;Angeles. Cost hurts it. They went in because a founder would ask about all three, but you should know the order of events.</p>
   <p>Two criteria, design and beauty, have no credible source that compares cities, so they are still my scores. Together they carry 13 of the 100 points. The sources section below lists every input, and a later section compares my first draft with this one, city by city.</p>
   <div class="note">
-    <p class="eyebrow">What these numbers are</p>
+    <p class="fci-eyebrow">What these numbers are</p>
     <p>Each sourced score is a city's position among the 34 on one or two published rankings, converted to a 1 to 10 scale. Design and beauty are AMRE estimates. All sources were read on December 2, 2026.</p>
   </div>
 </div></section>
 
-<section class="wrap" id="criteria"><div class="col prose">
-  <p class="eyebrow">The criteria</p>
+<section class="fci-wrap" id="criteria"><div class="col fci-prose">
+  <p class="fci-eyebrow">The criteria</p>
   <h2>Eleven things that make a city <em>worth moving to</em></h2>
   <p>Each one is a question you would ask before signing a lease. The weights add up to 100.</p>
 </div>
 <div class="wide figure"><div class="crit" id="crit"></div></div></section>
 
-<section class="wrap"><div class="col prose">
-  <p class="eyebrow">The method</p>
+<section class="fci-wrap"><div class="col fci-prose">
+  <p class="fci-eyebrow">The method</p>
   <h2>How a score <em>becomes a rank</em></h2>
 </div>
 <div class="wide figure">
@@ -541,12 +543,12 @@
   </ol>
   <p class="formula">city score = sum of (criterion score × weight) ÷ 100</p>
 </div>
-<div class="col prose" style="margin-top:32px">
+<div class="col fci-prose" style="margin-top:32px">
   <p>Founder ecosystem carries the most weight at 16, because the reader is building something. Outdoors and global recognition follow at 12 each. Affordability and newcomer welcome get 10 each and creative industry 8. The other five get 6 or 7. No single criterion can carry a city that is weak everywhere else.</p>
 </div></section>
 
-<section class="wrap" id="sources"><div class="col prose">
-  <p class="eyebrow">The sources</p>
+<section class="fci-wrap" id="sources"><div class="col fci-prose">
+  <p class="fci-eyebrow">The sources</p>
   <h2><span class="s">Where every number comes from.</span><em>And where none exists.</em></h2>
   <p>For each source, the 34 cities are put in order. Cities a list leaves out share the places below the last city it includes. A city's places are averaged across its sources and scaled so that first is 10 and 34th is 1. Ranking by place rather than raw value stops one outlier, such as Silicon Valley's venture totals, from flattening everyone else.</p>
 </div>
@@ -570,8 +572,8 @@
   <p class="cap"><span class="tag">Sourced</span>Read December 2, 2026. Some figures were read in secondary reporting rather than on the publisher's page. Each source draws its city boundary differently.</p>
 </div></div></section>
 
-<section class="wrap" id="result"><div class="col prose">
-  <p class="eyebrow">The result</p>
+<section class="fci-wrap" id="result"><div class="col fci-prose">
+  <p class="fci-eyebrow">The result</p>
   <h2><span class="s">Tokyo and New&nbsp;York tie.</span><em><span class="s">London third.</span><span class="s">Los&nbsp;Angeles fourth.</span></em></h2>
   <p>Tokyo and New&nbsp;York share first place at 7.43 out of 10, and they get there differently. Tokyo leads on food and design and costs less than half as much. New&nbsp;York is near the top on money, creative work and fame, and it is the most expensive city on the list. London follows at 7.24, Los&nbsp;Angeles at 7.19, Paris at 7.16 and San&nbsp;Francisco at 7.14.</p>
   <p>Look at the length of the bars before the order. The first six sit within three tenths of a point, and fourth to sixth within five hundredths. Tenth to fourteenth place sit within a third of a point. Small gaps are the main finding. Anyone who tells you the twelfth best city is clearly better than the fifteenth is selling something.</p>
@@ -582,8 +584,8 @@
   <p class="cap"><span class="tag">Sourced</span>Published rankings read December 2, 2026. Design and beauty are AMRE estimates. Bars start at zero so the differences appear at their true size.</p>
 </div></div></section>
 
-<section class="wrap" id="compare"><div class="col prose">
-  <p class="eyebrow">Compare</p>
+<section class="fci-wrap" id="compare"><div class="col fci-prose">
+  <p class="fci-eyebrow">Compare</p>
   <h2><span class="s">Two cities, side by side.</span><em>With the evidence.</em></h2>
   <p>Most real decisions are between two places, not thirty-four. Pick any two. Each row shows both scores and the figure behind them, so you can see where a gap comes from and decide whether it matters to you.</p>
 </div>
@@ -599,8 +601,8 @@
   <p class="cap"><span class="tag">Sourced</span>Totals use the published weights. Source figures were read December 2, 2026. Design and beauty are AMRE estimates.</p>
 </div></div></section>
 
-<section class="wrap" id="map"><div class="col prose">
-  <p class="eyebrow">The map</p>
+<section class="fci-wrap" id="map"><div class="col fci-prose">
+  <p class="fci-eyebrow">The map</p>
   <h2>Where they are, <em>all 34 of them</em></h2>
   <p>The top ten are numbered. Every other city in the pool is a dot. Hover or focus any of them for its scores.</p>
 </div>
@@ -610,15 +612,15 @@
   <p class="cap">Seven of the top ten sit on an ocean or a sea. The top ten span four continents, and three of them are in the United States. Land shapes are simplified.</p>
 </div></section>
 
-<section class="wrap"><div class="col prose">
-  <p class="eyebrow">The profiles</p>
+<section class="fci-wrap"><div class="col fci-prose">
+  <p class="fci-eyebrow">The profiles</p>
   <h2>Six cities, <em>six different shapes</em></h2>
   <p>The total hides how a city earns it. New&nbsp;York and London are the same shape, strong everywhere except outdoors. Paris and Tokyo score 10 on design and sit near the top on food and culture, and both are weak outdoors. San&nbsp;Francisco and Los&nbsp;Angeles are the opposite shape: high on founders, frontier work and outdoors, low on food and culture as these sources measure them.</p>
 </div>
 <div class="wide figure"><div class="fp" id="fp"></div></div></section>
 
-<section class="wrap"><div class="col prose">
-  <p class="eyebrow">The home team</p>
+<section class="fci-wrap"><div class="col fci-prose">
+  <p class="fci-eyebrow">The home team</p>
   <h2><span class="s">What happened to Los&nbsp;Angeles.</span><em>And whether it is fair.</em></h2>
   <p>Los&nbsp;Angeles fell from first to fourth when published data replaced my scores. Most of the drop comes from three criteria.</p>
   <p><b>Food fell from 9 to 5.7.</b> The sources count Michelin-starred restaurants, 25 in Los&nbsp;Angeles against 69 in New&nbsp;York and 156 in Tokyo, and places on the World's 50 Best list, where Los&nbsp;Angeles has none. Both measure fine dining. The third source, Michelin's Bib Gourmand picks for good food at moderate prices, went in later to see casual restaurants, and Los&nbsp;Angeles has 44. It still misses the taco stands and strip-mall restaurants most people here would name first.</p>
@@ -632,15 +634,15 @@
 
 
 
-<section class="wrap"><div class="col prose">
-  <p class="eyebrow">The superlatives</p>
+<section class="fci-wrap"><div class="col fci-prose">
+  <p class="fci-eyebrow">The superlatives</p>
   <h2>If you only care about <em>one thing</em></h2>
   <p>Not everyone wants the all-rounder. If one criterion decides it for you, these are the cities that scored highest on each.</p>
 </div>
 <div class="wide figure"><div class="awards" id="awards"></div></div></section>
 
-<section class="wrap" id="scores"><div class="col prose">
-  <p class="eyebrow">The evidence</p>
+<section class="fci-wrap" id="scores"><div class="col fci-prose">
+  <p class="fci-eyebrow">The evidence</p>
   <h2>Every score, <em>for every city</em></h2>
   <p>This is the whole dataset. Darker cells are higher scores. Select a column heading to sort by it. If a score looks wrong to you, check its source. That is the purpose of printing it.</p>
 </div>
@@ -650,8 +652,8 @@
   <p class="cap"><span class="tag">Sourced</span>Scores from 1 to 10, converted from published rankings. Design, beauty and the gaps listed in the sources table are AMRE estimates.</p>
 </div></div></section>
 
-<section class="wrap" id="stress"><div class="col prose">
-  <p class="eyebrow">The stress test</p>
+<section class="fci-wrap" id="stress"><div class="col fci-prose">
+  <p class="fci-eyebrow">The stress test</p>
   <h2>We changed the weights <em>5,000 times</em></h2>
   <p>The weights are my choice, and a different person would choose differently. So I ran the ranking 5,000 more times. Each run moved every weight at random, by up to 50 percent up or down. A city that only wins under one exact set of weights has not really won.</p>
   <p>Tokyo finished first in 48 percent of runs and New&nbsp;York in 45 percent. San&nbsp;Francisco took 5 percent and Los&nbsp;Angeles 3 percent. No other city finished first even once. Los&nbsp;Angeles finished in the top five in 89 percent of runs, behind only New&nbsp;York, Tokyo and London.</p>
@@ -665,12 +667,12 @@
     <p class="cap">Short bars mean a stable position. The top six trade places among themselves and rarely fall below sixth. From thirteenth place down, a city can move ten places or more depending on what the reader values.</p>
   </div>
 </div>
-<div class="col prose" style="margin-top:32px">
+<div class="col fci-prose" style="margin-top:32px">
   <p>Read the chart in two halves. The first six positions are a group. The same six cities hold them under almost every weighting, in a different order each time. Below eighth place the order is soft. From Shanghai to Melbourne, eleven cities are effectively tied, and I would not defend any ordering among them.</p>
 </div></section>
 
-<section class="wrap" id="bias"><div class="col prose">
-  <p class="eyebrow">My draft against the data</p>
+<section class="fci-wrap" id="bias"><div class="col fci-prose">
+  <p class="fci-eyebrow">My draft against the data</p>
   <h2><span class="s">My scores put Los&nbsp;Angeles first.</span><em>The data puts it fourth.</em></h2>
   <p>The first draft of this index used my own scores for everything. This version uses published data wherever it exists, and adds two criteria the draft did not weigh. Comparing the two is the most direct test of home-town bias available.</p>
 </div>
@@ -694,13 +696,13 @@
   </table></div>
   <p class="cap"><span class="tag">Sourced</span>Each column uses the weights of its own version. Every city in either top ten is shown.</p>
 </div></div>
-<div class="col prose" style="margin-top:32px">
+<div class="col fci-prose" style="margin-top:32px">
   <p>The pattern is plain. My scores were generous to the two California cities, which fell from first and second to fourth and sixth. Tokyo rose from sixth to share first with New&nbsp;York, and Singapore and Shanghai climbed. The cities I know from reading did better once someone else did the scoring.</p>
   <p>I scored the place I live first. Published data puts it fourth. That gap is the size of my bias, or at least the part of it that data can see.</p>
 </div></section>
 
-<section class="wrap" id="weights"><div class="col prose">
-  <p class="eyebrow">Your turn</p>
+<section class="fci-wrap" id="weights"><div class="col fci-prose">
+  <p class="fci-eyebrow">Your turn</p>
   <h2><span class="s">Disagree?</span><em><span class="s">Good.</span><span class="s">Move the sliders.</span></em></h2>
   <p>Seven other ways to weigh the same scores, and sliders for anything else. Founders only switches creative industry off, and New&nbsp;York wins it. Equal weights removes my priorities entirely. Tokyo leads that one, ahead of New&nbsp;York and Paris.</p>
 </div>
@@ -708,16 +710,16 @@
   <div class="lab-box">
     <div class="presets" id="presets"></div>
     <div class="sliders" id="sliders"></div>
-    <div class="live"><p class="eyebrow">Top 10 on these weights</p><ol id="live"></ol><p class="cap">Movement is measured against the published ranking.</p></div>
+    <div class="live"><p class="fci-eyebrow">Top 10 on these weights</p><ol id="live"></ol><p class="cap">Movement is measured against the published ranking.</p></div>
   </div>
 </div>
-<div class="col prose" style="margin-top:32px">
+<div class="col fci-prose" style="margin-top:32px">
   <p>Two results stand out. Put affordability at over a quarter of the total and Tokyo still leads, with São&nbsp;Paulo, Paris and Cape&nbsp;Town behind it. New&nbsp;York falls to eighth.</p>
   <p>The second concerns the leaders. Tokyo wins or shares four of the eight weightings, New&nbsp;York three, and London and San&nbsp;Francisco one each. Los&nbsp;Angeles finishes second when outdoors comes first, fourth or fifth under five others, and seventh under the creative and culture weightings.</p>
 </div></section>
 
-<section class="wrap"><div class="col prose">
-  <p class="eyebrow">The fine print</p>
+<section class="fci-wrap"><div class="col fci-prose">
+  <p class="fci-eyebrow">The fine print</p>
   <h2>What this ranking <em>does not know</em></h2>
   <p><b>Two scores are still mine.</b> Design and beauty have no credible source that compares cities. They carry 13 of the 100 points. Nine other scores fall back to my estimate where a source does not cover the city, and two welcome scores sit at the midpoint for lack of data.</p>
   <p><b>Rankings measure what is easy to count.</b> Michelin stars, museum visits and venture dollars stand in for food, culture and opportunity. They miss a great deal, and they miss it unevenly.</p>
@@ -726,16 +728,16 @@
   <p><b>A city is not one place.</b> Each score averages over neighborhoods that differ more from each other than the cities do.</p>
 </div></section>
 
-<div class="verdict wrap" id="verdict"><div class="col">
-  <p class="eyebrow">The verdict</p>
+<div class="verdict fci-wrap" id="verdict"><div class="col">
+  <p class="fci-eyebrow">The verdict</p>
   <h2><span class="s">The data says Tokyo or New&nbsp;York.</span><em>Los&nbsp;Angeles leads the group just behind.</em></h2>
   <p>Tokyo and New&nbsp;York share first place, and between them they win more than nine runs in ten when the weights are shuffled. Tokyo is the better made and cheaper city. New&nbsp;York is the bigger stage. London, Los&nbsp;Angeles, Paris and San&nbsp;Francisco follow within three tenths of a point.</p>
   <p>Los&nbsp;Angeles finishes in the top five in nine runs out of ten. It is the answer if building a company and being outside on a weekday matter more to you than dinner and museums. Put outdoors first and it finishes second, behind San&nbsp;Francisco.</p>
   <p class="sign">I expected my home town to win, and in my own scores it did. The data put it fourth. Keep distrusting any single answer, including this one. Then move the sliders and see where you land.</p>
 </div></div>
 
-<section class="wrap" id="losangeles"><div class="col prose">
-  <p class="eyebrow">On the ground</p>
+<section class="fci-wrap" id="losangeles"><div class="col fci-prose">
+  <p class="fci-eyebrow">On the ground</p>
   <h2><span class="s">If it is Los&nbsp;Angeles,</span><em>here is where to look</em></h2>
   <p>A city score is an average, and nobody lives in an average. Each criterion shows up in particular places. These are examples of where, described by what is there. It is not a ranking of neighborhoods, and it is not complete.</p>
   <p>A note on why this section exists. Los&nbsp;Angeles is where AMRE works, so it is the one city we can describe street by street. It sits after the verdict on purpose. Nothing in it feeds the ranking.</p>
@@ -747,7 +749,7 @@
   <div class="ask-band"><div><b>Thinking about a move to Los&nbsp;Angeles?</b><span>AMRE works the Westside: Santa Monica, Venice, Culver City, Brentwood, Beverly Hills and West Adams.</span></div><a class="pill gold" href="/contact/">Talk to AMRE <span aria-hidden="true">→</span></a></div>
 </div></section>
 
-<footer class="wrap"><div class="wide">
+<footer class="fci-wrap"><div class="wide">
   <p>AMRE Real Estate Group · Compass · Michael Abraham, REALTOR®, DRE# 02242095</p>
   <p>Scores are converted by AMRE from published rankings read on December 2, 2026. Design, beauty and gaps in coverage are AMRE estimates. Nothing here is advice on where to live, invest or locate a business.</p>
 </div></footer>
@@ -967,7 +969,7 @@ lab();
    ["beauty",[7,19,2],"The Malibu coast. The cliffs of the Palos Verdes Peninsula. The Venice canals. And the view of all of it from Griffith Observatory."],
    ["recognition",[20,5,7],"Beverly Hills, Hollywood and Malibu are known by name on every continent. Few neighborhoods anywhere can say that. Los Angeles has several."]];
   $("hoods").innerHTML=G.map(g=>{const k=K.find(k=>k.k===g[0]);
-    return '<div class="hood"><div class="k"><svg viewBox="0 0 30 30" aria-hidden="true">'+k.i+'</svg>'+k.n+'</div><div class="v"><ul>'+g[1].map(n=>'<li><i>'+n+'</i>'+PL[n-1][0]+'</li>').join("")+'</ul><p>'+g[2]+'</p></div></div>'}).join("");
+    return '<div class="fci-hood"><div class="k"><svg viewBox="0 0 30 30" aria-hidden="true">'+k.i+'</svg>'+k.n+'</div><div class="v"><ul>'+g[1].map(n=>'<li><i>'+n+'</i>'+PL[n-1][0]+'</li>').join("")+'</ul><p>'+g[2]+'</p></div></div>'}).join("");
   const X=l=>(l+118.95)/0.97*1000,Y=l=>(34.24-l)/0.6*746,pt=q=>X(q[0]).toFixed(1)+" "+Y(q[1]).toFixed(1);
   const coast=[[-118.95,34.05],[-118.94,34.045],[-118.80,34.00],[-118.68,34.035],[-118.52,34.03],[-118.47,33.985],[-118.44,33.96],[-118.42,33.92],[-118.40,33.86],[-118.39,33.80],[-118.43,33.775],[-118.41,33.74],[-118.30,33.71],[-118.26,33.72],[-118.19,33.76],[-118.10,33.74],[-118.00,33.66],[-117.98,33.64]];
   const land=[[-118.95,34.24]].concat(coast,[[-117.98,34.24]]);
