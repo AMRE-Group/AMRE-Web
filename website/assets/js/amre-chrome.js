@@ -290,3 +290,153 @@
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* Signup block before the footer on pages with no form of their own, added 2026-12-03.
+   Where it shows (decided in showOn below):
+     - blog posts            /blog/<slug>/           (not the /blog/ index)
+     - neighborhood pages    the slugs in HOODS, plus the two hubs /westside/ and /beach-cities/
+     - /market-reports/ and /sellers/
+   It never shows on a page that already has a <form>, so /contact/, /newsletter/,
+   /home-valuation/, /start/*, the home page and property pages are all out twice over:
+   they are not on the list, and they carry their own form.
+   Two versions:
+     - default: "Read the block." email signup first, valuation as a text link.
+     - seller:  on /sellers/ and the /blog/*-home-sales-<season>-<year>/ pages the valuation
+                button comes first and the email signup second.
+   Signups go through window.amreNewsletterSubmit (amre-newsletter.js): the same MailerLite
+   form and the same team alert as /newsletter/. All CSS is scoped under .amre-sb. */
+(function () {
+  'use strict';
+  try {
+    var path = (location.pathname || '/').replace(/index\.html$/, '');
+    if (path.charAt(path.length - 1) !== '/') path += '/';
+
+    var HOODS = ['santa-monica', 'venice', 'mar-vista', 'culver-city', 'playa-vista', 'marina-del-rey',
+      'west-los-angeles', 'cheviot-hills', 'brentwood', 'pacific-palisades', 'westwood', 'beverly-hills',
+      'bel-air', 'west-adams', 'manhattan-beach', 'hermosa-beach', 'redondo-beach', 'el-segundo',
+      'hollywood-hills', 'hancock-park', 'larchmont-village', 'los-feliz', 'malibu', 'mid-city',
+      'silver-lake', 'studio-city', 'west-hollywood',
+      'westside', 'beach-cities'];
+    var OTHER = ['market-reports', 'sellers'];
+
+    var isPost = /^\/blog\/[^\/]+\/$/.test(path);
+    var slug = path.replace(/^\/|\/$/g, '');
+    var showOn = isPost || HOODS.indexOf(slug) !== -1 || OTHER.indexOf(slug) !== -1;
+    if (!showOn) return;
+    if (document.querySelector('form')) return;            // the page has its own form
+    if (document.querySelector('.amre-sb')) return;        // already injected
+
+    var footer = document.querySelector('footer[itemtype*="RealEstateAgent"]') || document.getElementById('amre-footer');
+    if (!footer || !footer.parentNode) return;
+
+    var seller = slug === 'sellers' || /^\/blog\/[^\/]*-home-sales-[a-z]+-\d{4}\/$/.test(path);
+
+    // The site tokens are re-declared on the wrapper (same values as amre.css) so the block looks
+    // the same on older pages that define their own --serif / --sans.
+    var css =
+      '.amre-sb{--bone:#faf7f1;--card:#fff;--ink:#1a1a1a;--ink-2:#3a3a3c;--mute:#5a5a5a;--clay:#ffc13c;--clay-dk:#e6a800;--dark:#1c3d31;--line:rgba(43,46,42,.14);--line-2:rgba(43,46,42,.08);--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",-apple-system,"Segoe UI",sans-serif}' +
+      '.amre-sb{display:block;background:var(--bone,#faf7f1);color:var(--ink,#1a1a1a);font-family:var(--sans,"Instrument Sans",-apple-system,"Segoe UI",sans-serif);font-size:16px;font-weight:400;line-height:1.6;text-align:center;margin:0;padding:clamp(44px,7vw,84px) clamp(20px,4vw,48px);border-top:1px solid var(--line-2,rgba(43,46,42,.08));-webkit-font-smoothing:antialiased}' +
+      '.amre-sb,.amre-sb *{box-sizing:border-box}' +
+      // !important only where older pages force fonts with !important (site-overrides.css)
+      '.amre-sb,.amre-sb *{font-family:var(--sans) !important}' +
+      '.amre-sb .amre-sb-h,.amre-sb .amre-sb-okh{font-family:var(--serif) !important;font-weight:300 !important;letter-spacing:-.02em !important;color:var(--dark) !important}' +
+      '.amre-sb .amre-sb-card{max-width:680px;margin:0 auto;background:var(--card,#fff);border:1px solid var(--line-2,rgba(43,46,42,.08));border-radius:22px;padding:clamp(28px,5vw,48px) clamp(20px,5vw,48px)}' +
+      '.amre-sb .amre-sb-h{font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:300;font-style:normal;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.08;letter-spacing:-.02em;text-transform:none;color:var(--dark,#1c3d31);margin:0 0 12px;padding:0}' +
+      '.amre-sb .amre-sb-p{font-family:inherit;font-size:1.02rem;line-height:1.6;color:var(--ink-2,#3a3a3c);max-width:44ch;margin:0 auto 24px;padding:0}' +
+      '.amre-sb .amre-sb-form{margin:0;padding:0}' +
+      '.amre-sb .amre-sb-row{display:flex;gap:10px;margin:0 0 12px}' +
+      '.amre-sb .amre-sb-row input{flex:1 1 0;min-width:0;width:auto;height:auto;margin:0;padding:14px 16px;border:1px solid var(--line,rgba(43,46,42,.14));border-radius:12px;background:#fff;color:var(--ink,#1a1a1a);font-family:inherit;font-size:16px;font-weight:400;line-height:1.3;letter-spacing:0;text-transform:none;box-shadow:none;-webkit-appearance:none;appearance:none}' +
+      '.amre-sb .amre-sb-row input:focus{outline:none;border-color:var(--clay-dk,#e6a800)}' +
+      '.amre-sb .amre-sb-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:0 0 auto;margin:0;padding:15px 28px;border:1px solid transparent;border-radius:100px;background:var(--clay,#ffc13c);color:var(--ink,#1a1a1a);font-family:inherit;font-size:.9rem;font-weight:600;line-height:1.2;letter-spacing:.02em;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .35s,transform .35s}' +
+      '.amre-sb .amre-sb-btn:hover{background:var(--clay-dk,#e6a800);transform:translateY(-2px)}' +
+      '.amre-sb .amre-sb-btn:focus-visible,.amre-sb .amre-sb-link:focus-visible{outline:2px solid var(--dark,#1c3d31);outline-offset:3px}' +
+      '.amre-sb .amre-sb-btn:disabled{opacity:.65;cursor:wait;transform:none}' +
+      '.amre-sb .amre-sb-btn.amre-sb-line{background:transparent;border-color:var(--dark,#1c3d31);color:var(--dark,#1c3d31)}' +
+      '.amre-sb .amre-sb-btn.amre-sb-line:hover{background:var(--dark,#1c3d31);color:#fff}' +
+      '.amre-sb .amre-sb-micro{font-size:.8rem;line-height:1.5;color:var(--mute,#5a5a5a);margin:0;padding:0}' +
+      '.amre-sb .amre-sb-err{display:none;font-size:.85rem;line-height:1.5;color:#b3261e;margin:0 0 10px;padding:0}' +
+      '.amre-sb .amre-sb-ok{margin:0;padding:6px 0 0}' +
+      '.amre-sb .amre-sb-ok[hidden],.amre-sb .amre-sb-form[hidden]{display:none}' +
+      '.amre-sb .amre-sb-okh{font-family:var(--serif,"Fraunces",Georgia,serif);font-weight:400;font-size:1.5rem;line-height:1.2;color:var(--dark,#1c3d31);margin:0 0 6px;padding:0}' +
+      '.amre-sb .amre-sb-okp{font-size:.98rem;line-height:1.6;color:var(--ink-2,#3a3a3c);margin:0;padding:0}' +
+      '.amre-sb .amre-sb-alt{font-size:.95rem;line-height:1.5;margin:22px 0 0;padding:0}' +
+      '.amre-sb .amre-sb-link{color:var(--dark,#1c3d31);font-weight:600;text-decoration:underline;text-underline-offset:3px}' +
+      '.amre-sb .amre-sb-link:hover{color:var(--ink,#1a1a1a)}' +
+      '.amre-sb .amre-sb-second{margin:30px 0 0;padding:26px 0 0;border-top:1px solid var(--line-2,rgba(43,46,42,.08))}' +
+      '.amre-sb .amre-sb-lbl{font-size:.95rem;line-height:1.5;font-weight:600;color:var(--dark,#1c3d31);margin:0 0 14px;padding:0}' +
+      '.amre-sb .amre-sb-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}' +
+      '@media(max-width:640px){.amre-sb .amre-sb-row{flex-direction:column}.amre-sb .amre-sb-row input,.amre-sb .amre-sb-row .amre-sb-btn{width:100%;flex:0 0 auto}.amre-sb .amre-sb-btn{white-space:normal}}';
+
+    var formHTML = function (line) {
+      return '<form class="amre-sb-form" novalidate>' +
+          '<div class="amre-sb-row">' +
+            '<input type="text" name="first" placeholder="First name" autocomplete="given-name" aria-label="First name">' +
+            '<input type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" required>' +
+            '<button type="submit" class="amre-sb-btn' + (line ? ' amre-sb-line' : '') + '">Send it to me</button>' +
+          '</div>' +
+          '<div class="amre-sb-hp" aria-hidden="true"><label for="amreSbRef">Leave this field empty</label>' +
+            '<input type="text" id="amreSbRef" name="amre_ref_note" tabindex="-1" autocomplete="off" aria-hidden="true" value=""></div>' +
+          '<p class="amre-sb-err" role="alert">Please enter a valid email address.</p>' +
+          '<p class="amre-sb-micro">Free. Unsubscribe anytime.</p>' +
+        '</form>' +
+        '<div class="amre-sb-ok" role="status" aria-live="polite" hidden>' +
+          '<p class="amre-sb-okh">You are in.</p>' +
+          '<p class="amre-sb-okp">We will write when there is something worth sending. Michael &amp; Ania</p>' +
+        '</div>';
+    };
+
+    var inner = seller
+      ? '<h2 class="amre-sb-h" id="amreSbH">What would yours sell for?</h2>' +
+        '<p class="amre-sb-p">Not an instant estimate. Michael &amp; Ania price it themselves. Free.</p>' +
+        '<a class="amre-sb-btn" href="/home-valuation/">Get my free valuation</a>' +
+        '<div class="amre-sb-second">' +
+          '<p class="amre-sb-lbl">Not selling yet? Read the block. What sold and what is coming, by email.</p>' +
+          formHTML(true) +
+        '</div>'
+      : '<h2 class="amre-sb-h" id="amreSbH">Read the block.</h2>' +
+        '<p class="amre-sb-p">What sold, what is coming, and off-market deals near you. One email, when there is something worth sending.</p>' +
+        formHTML(false) +
+        '<p class="amre-sb-alt"><a class="amre-sb-link" href="/home-valuation/">What would your home sell for?</a></p>';
+
+    var st = document.createElement('style'); st.id = 'amre-sb-css'; st.textContent = css;
+    document.head.appendChild(st);
+
+    var sec = document.createElement('section');
+    sec.className = 'amre-sb';
+    sec.setAttribute('data-amre-signup', seller ? 'seller' : 'default');
+    sec.setAttribute('aria-labelledby', 'amreSbH');
+    sec.innerHTML = '<div class="amre-sb-card">' + inner + '</div>';
+    footer.parentNode.insertBefore(sec, footer);
+
+    var form = sec.querySelector('.amre-sb-form'), err = sec.querySelector('.amre-sb-err'),
+        btn = form.querySelector('.amre-sb-btn'), ok = sec.querySelector('.amre-sb-ok');
+    var LABEL = 'Send it to me';
+    var shownAt = Date.now(), busy = false, done = false;
+
+    function success() { done = true; busy = false; form.hidden = true; ok.hidden = false; }
+    function fail(msg) { busy = false; btn.disabled = false; btn.textContent = LABEL; err.textContent = msg; err.style.display = 'block'; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy || done) return;
+      var email = (form.elements.email.value || '').trim(), first = (form.elements.first.value || '').trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.style.display = 'block'; return; }
+      err.style.display = 'none'; busy = true; btn.disabled = true; btn.textContent = 'Sending…';
+
+      // Spam traps (same rules as forms.js): honeypot filled, or sent under 3 seconds after render.
+      // Looks like a success; nothing is sent.
+      var hp = form.elements.amre_ref_note;
+      var trap = (hp && (hp.value || '').trim() !== '') ? 'honeypot' : ((Date.now() - shownAt) < 3000 ? 'too_fast' : '');
+      if (trap) {
+        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'form_spam_blocked', form_type: 'newsletter', form_source: 'amre.group' + path + ' (page block)', spam_trap: trap }); } catch (x) {}
+        setTimeout(success, 900);
+        return;
+      }
+
+      if (!window.amreNewsletterSubmit) { fail('Please try again in a moment.'); return; }
+      window.amreNewsletterSubmit({ email: email, first: first, interest: '', source: 'amre.group' + path + ' (page block)' })
+        .then(success)
+        .catch(function () { fail('Something went wrong. Please try again or text (323) 719-8585.'); });
+    });
+  } catch (e) { try { console.warn('AMRE signup block', e); } catch (x) {} }
+})();
