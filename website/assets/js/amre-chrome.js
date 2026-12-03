@@ -301,8 +301,9 @@
    they are not on the list, and they carry their own form.
    Two versions:
      - default: "Read the block." email signup first, valuation as a text link.
-     - seller:  on /sellers/ and the /blog/*-home-sales-<season>-<year>/ pages the valuation
-                button comes first and the email signup second.
+     - seller:  on /sellers/ only, the valuation button comes first and the email signup second.
+                (The home-sales posts already carry a valuation card, so they get the default.)
+   On posts the block sits above the "Keep reading" strip; elsewhere, just above the footer.
    Signups go through window.amreNewsletterSubmit (amre-newsletter.js): the same MailerLite
    form and the same team alert as /newsletter/. All CSS is scoped under .amre-sb. */
 (function () {
@@ -329,7 +330,8 @@
     var footer = document.querySelector('footer[itemtype*="RealEstateAgent"]') || document.getElementById('amre-footer');
     if (!footer || !footer.parentNode) return;
 
-    var seller = slug === 'sellers' || /^\/blog\/[^\/]*-home-sales-[a-z]+-\d{4}\/$/.test(path);
+    // Seller version only on /sellers/. The home-sales posts already carry their own valuation card, so they get the email version.
+    var seller = slug === 'sellers';
 
     // The site tokens are re-declared on the wrapper (same values as amre.css) so the block looks
     // the same on older pages that define their own --serif / --sans.
@@ -406,7 +408,10 @@
     sec.setAttribute('data-amre-signup', seller ? 'seller' : 'default');
     sec.setAttribute('aria-labelledby', 'amreSbH');
     sec.innerHTML = '<div class="amre-sb-card">' + inner + '</div>';
-    footer.parentNode.insertBefore(sec, footer);
+    // On posts, sit above the "Keep reading" strip so readers reach it before the related links.
+    var related = isPost ? document.querySelector('section.related, .related') : null;
+    if (related && related.parentNode) related.parentNode.insertBefore(sec, related);
+    else footer.parentNode.insertBefore(sec, footer);
 
     var form = sec.querySelector('.amre-sb-form'), err = sec.querySelector('.amre-sb-err'),
         btn = form.querySelector('.amre-sb-btn'), ok = sec.querySelector('.amre-sb-ok');
