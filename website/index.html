@@ -1158,20 +1158,20 @@ document.querySelector('.rev-nav.prev').onclick=function(){go(-1)};document.quer
 @media(max-width:600px){.omh-bar{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:16px 18px 18px;text-align:left}.omh-bar .omh-msg{font-size:13px;line-height:1.35;flex-wrap:wrap;gap:6px 9px;align-items:center;padding-right:30px}.omh-bar .omh-msg b{font-size:16px;line-height:1.25}.omh-bar .omh-msg .omh-lt{font-size:12.5px}.omh-bar .omh-newpill{font-size:9.5px;padding:4px 10px}.omh-bar .omh-cta{width:100%;justify-content:center;padding:14px 22px;font-size:13.5px}.omh-x{position:absolute;top:10px;right:12px;font-size:24px;padding:2px 6px}.omh-modal{padding:30px 22px 20px}.omh-h{font-size:23px}}
 </style>
 <div class="omh-bar" id="omhBar">
-  <span class="omh-msg"><span class="omh-newpill">New</span><b>Our weekly off-market home report</b><span class="omh-lt">&mdash; access for 1 month</span></span>
-  <button class="omh-cta omh-gold" onclick="omhOpen('bar')">See if you're a fit <span class="omh-arrow">&rarr;</span></button>
+  <span class="omh-msg"><span class="omh-newpill">New</span><b>Our weekly off-market home report</b><span class="omh-lt">Free. Unsubscribe anytime.</span></span>
+  <button class="omh-cta omh-gold" onclick="omhOpen('bar')">Get off-market deals <span class="omh-arrow">&rarr;</span></button>
   <button class="omh-x" onclick="document.getElementById('omhBar').classList.remove('omh-on')" aria-label="Close">&times;</button>
 </div>
 <div class="omh-back" id="omhBack" onclick="if(event.target===this)omhClose()">
   <div class="omh-modal" role="dialog" aria-modal="true" aria-label="Off-market report signup">
     <button class="omh-close" onclick="omhClose()" aria-label="Close">&times;</button>
     <div id="omhForm">
-      <div class="omh-badge"><span class="omh-newpill">New</span><span class="omh-lbl">1 Month of Access</span></div>
+      <div class="omh-badge"><span class="omh-newpill">New</span><span class="omh-lbl">Free</span></div>
       <div class="omh-h" id="omhTitle">Find the homes you&rsquo;ve been missing with our weekly Compass Exclusive report.</div>
-      <div class="omh-sub" id="omhSub">It's part of the service we give our buyers &mdash; homes 30&ndash;90 days before they hit MLS, matched to your search. <b>Get access for one month</b>, then keep it going only if it's useful.</div>
+      <div class="omh-sub" id="omhSub">It's part of the service we give our buyers: homes 30&ndash;90 days before they hit MLS, matched to your search. <b>It is free.</b> Unsubscribe anytime.</div>
       <div class="omh-trust">
-        <span class="omh-tb"><span class="omh-tk">&check;</span> 1 month of access</span>
-        <span class="omh-tb"><span class="omh-tk">&check;</span> Cancel anytime</span>
+        <span class="omh-tb"><span class="omh-tk">&check;</span> Free</span>
+        <span class="omh-tb"><span class="omh-tk">&check;</span> Unsubscribe anytime</span>
         <span class="omh-tb"><span class="omh-tk">&check;</span> Off-market homes</span>
       </div>
       <div class="omh-proof"><p>"We'd been losing bidding wars for 3 months, then Michael &amp; Ania showed us a Compass private exclusive that never went public, and we found the perfect home."<b>&mdash; V.M., Culver City &middot; Closed April 2026</b></p></div>
@@ -1180,7 +1180,7 @@ document.querySelector('.rev-nav.prev').onclick=function(){go(-1)};document.quer
         <div id="omhStep1">
           <div class="omh-field"><label>Email <span class="omh-req">*</span></label><input type="email" id="omhEmail" placeholder="you@email.com" aria-label="Email"></div>
           <div class="omh-field"><label>Target neighborhoods <span class="omh-req">*</span></label><input type="text" id="omhNbhd" placeholder="e.g. Culver City, Silver Lake, WeHo" aria-label="Target neighborhoods"></div>
-          <button class="omh-submit" onclick="omhStep2()">Start my 1-month access <span>&rarr;</span></button>
+          <button class="omh-submit" onclick="omhStep2()">Get off-market deals <span>&rarr;</span></button>
           <div class="omh-micro">Takes 20 seconds &middot; First report at the start of next week</div>
         </div>
         <div id="omhStep2" class="omh-hide">
@@ -1192,14 +1192,14 @@ document.querySelector('.rev-nav.prev').onclick=function(){go(-1)};document.quer
           <div class="omh-field"><label>When are you looking to buy? <span class="omh-opt">(optional)</span></label><select id="omhTime" aria-label="When are you looking to buy?"><option value="">Select</option><option>Actively searching now</option><option>3&ndash;6 months out</option><option>6&ndash;12 months out</option><option>12+ months / Just watching</option></select></div>
           <button class="omh-submit" onclick="omhFinish(this)">Send me the report</button>
           <button class="omh-backlink" onclick="omhStep1()">&larr; Back</button>
-          <div class="omh-micro">You can skip these &mdash; we already have enough to start your access.</div>
+          <div class="omh-micro">You can skip these. We already have enough to get started.</div>
         </div>
       </form>
     </div>
     <div id="omhSuccess" class="omh-success omh-hide">
       <div class="omh-check">&check;</div>
-      <h3>You're in &mdash; 1 month of access.</h3>
-      <p>Michael &amp; Ania have your criteria. Your first off-market report lands at the start of next week. We'll check in near the end of the month to see if you'd like to keep it going.</p>
+      <h3>You're in.</h3>
+      <p>Michael &amp; Ania have your criteria. Your first off-market report lands at the start of next week. It is free, and you can unsubscribe anytime.</p>
       <div class="omh-next">A notification with your details was just sent to the AMRE team.</div>
     </div>
   </div>
@@ -1212,7 +1212,7 @@ document.querySelector('.rev-nav.prev').onclick=function(){go(-1)};document.quer
   window.omhOpen=function(src){document.getElementById('omhBack').classList.add('omh-on');document.body.style.overflow='hidden';opened=true;try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'omh_open',omh_source:src});}catch(e){}};
   window.omhClose=function(){document.getElementById('omhBack').classList.remove('omh-on');document.body.style.overflow='';};
   window.omhStep2=function(){var e=document.getElementById('omhEmail').value.trim(),n=document.getElementById('omhNbhd').value.trim();if(!e||e.indexOf('@')<0){alert('Please enter a valid email.');return;}if(!n){alert('Tell us at least one neighborhood.');return;}document.getElementById('omhStep1').classList.add('omh-hide');document.getElementById('omhStep2').classList.remove('omh-hide');document.getElementById('omhD1').className='omh-dot omh-done';document.getElementById('omhD2').className='omh-dot omh-don';document.getElementById('omhTitle').textContent='A few optional details';document.getElementById('omhSub').innerHTML='Skip any of these &mdash; the more you share, the sharper your report. Nothing here is required.';};
-  window.omhStep1=function(){document.getElementById('omhStep2').classList.add('omh-hide');document.getElementById('omhStep1').classList.remove('omh-hide');document.getElementById('omhD1').className='omh-dot omh-don';document.getElementById('omhD2').className='omh-dot';document.getElementById('omhTitle').innerHTML='Find the homes you&rsquo;ve been missing with our weekly Compass Exclusive report.';document.getElementById('omhSub').innerHTML="It's part of the service we give our buyers &mdash; homes 30&ndash;90 days before they hit MLS, matched to your search. <b>Get access for one month</b>, then keep it going only if it's useful.";};
+  window.omhStep1=function(){document.getElementById('omhStep2').classList.add('omh-hide');document.getElementById('omhStep1').classList.remove('omh-hide');document.getElementById('omhD1').className='omh-dot omh-don';document.getElementById('omhD2').className='omh-dot';document.getElementById('omhTitle').innerHTML='Find the homes you&rsquo;ve been missing with our weekly Compass Exclusive report.';document.getElementById('omhSub').innerHTML="It's part of the service we give our buyers: homes 30&ndash;90 days before they hit MLS, matched to your search. <b>It is free.</b> Unsubscribe anytime.";};
   function done(){document.getElementById('omhForm').classList.add('omh-hide');document.getElementById('omhSuccess').classList.remove('omh-hide');}
   window.omhFinish=function(btn){var _e=document.getElementById('omhEmail').value.trim(),_fn=(document.getElementById('omhFname').value||'').trim();var p={to_name:_fn||'there',to_email:_e,full_name:_fn||'Not provided',first_name:_fn,email:_e,phone:(document.getElementById('omhPhone').value||'').trim()||'Not provided',address:document.getElementById('omhNbhd').value.trim(),price_range:document.getElementById('omhPrice').value||'Not specified',timeline:document.getElementById('omhTime').value||'Not specified',message:'Off-market report signup (homepage popup).',inquiry_type:'Buyer - Weekly Off-Market Report (1-mo access)',source:'amre.group/ homepage popup',reply_to:_e};if(btn){btn.disabled=true;btn.textContent='Sending...';}if(typeof emailjs==='undefined'){done();return;}emailjs.send(SERVICE,USER,p).then(function(){return emailjs.send(SERVICE,TEMPLATE,p);}).then(function(){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'lead_submit',form_type:'buyer',form_source:p.source,lead_value:750,currency:'USD'});}catch(e){}done();}).catch(function(err){alert('There was a problem sending. Please try again or call (323) 719-8585.');if(btn){btn.disabled=false;btn.textContent='Send me the report';}});};
   window.addEventListener('scroll',function(){if(window.scrollY>500){document.getElementById('omhBar').classList.add('omh-on');}});
