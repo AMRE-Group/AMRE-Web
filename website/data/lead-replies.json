@@ -1,0 +1,137 @@
+{
+  "updated": "2026-12-07",
+  "note": "Auto-reply copy for AMRE Meta lead ads. Read by the Zap 'AMRE Meta leads to Michael email' (Code step). Keyed by the ad code at the start of the ad name (C02, V1...). W · copies use the same entry. Ads with no entry get their guide's default line.",
+  "guides": {
+    "prop-19": {
+      "name": "Prop 19 guide",
+      "title": "The real deal on your tax base",
+      "line": "Prop 19 trips up a lot of people. If you'd like us to walk through how it applies to your situation, just say so."
+    },
+    "moving": {
+      "name": "moving guide",
+      "title": "New to LA, leaving LA, or staying put?",
+      "line": "Whether you're new to LA, leaving, or staying put, we're happy to share what we're seeing on the ground."
+    },
+    "family-home": {
+      "name": "family home guide",
+      "title": "Inherit it, keep it or sell it?",
+      "line": "Decisions about a family home are rarely just about the house. If it helps to talk it through, we're here."
+    },
+    "soft-market": {
+      "name": "soft market guide",
+      "title": "Don't just sell low",
+      "line": "Soft markets are noisy. If you'd like a straight read on what your home would do today, we can run a comp."
+    },
+    "keep-or-sell": {
+      "name": "know when to sell guide",
+      "title": "Know when to sell",
+      "line": "If you'd like a second pair of eyes on your numbers, send them over and we'll take a look."
+    }
+  },
+  "forms": {
+    "1774864026935159": "prop-19",
+    "1418776006994992": "prop-19",
+    "2014927446582357": "moving",
+    "2072061363506381": "moving",
+    "2473945353138386": "family-home",
+    "1155954836849018": "soft-market",
+    "1464046681910994": "keep-or-sell"
+  },
+  "ads": {
+    "C01": {
+      "ad": "Inherited home",
+      "line": "An inherited home comes with a lot of decisions at once. If you'd like to see what selling, renting or keeping would mean for you, we can lay it out."
+    },
+    "C02": {
+      "ad": "Prop 19 confused",
+      "line": "Prop 19 confuses almost everyone, so you're in good company. If you'd like us to walk through how it applies to your home, just say so."
+    },
+    "C03": {
+      "ad": "LA rental",
+      "line": "If you'd like, we can pull what similar rentals lease for and what they've sold for nearby, so you can see both numbers for yours."
+    },
+    "C04": {
+      "ad": "Stay or move",
+      "line": "Staying put often saves more than people expect. If you'd like, we can price what more space would cost next to what staying saves."
+    },
+    "C05": {
+      "ad": "Deciding about the house",
+      "line": "Deciding what happens to a house is a lot to carry. If it helps, we can quietly run the numbers for a buyout, a sale or keeping it."
+    },
+    "C06": {
+      "ad": "Downsizing",
+      "line": "If you'd like, we can run what your home would net next to what a smaller place would cost. Confirm the tax points with your CPA."
+    },
+    "C07": {
+      "ad": "New to LA",
+      "line": "Rent first or buy is the big question for most people moving here. If you want our read on a neighborhood, rents or prices, just ask."
+    },
+    "C08": {
+      "ad": "Leaving LA",
+      "line": "Leaving LA is a big call. If you'd like to see what selling, renting or keeping your home would net, we can run it for you."
+    },
+    "C09": {
+      "ad": "When to sell",
+      "line": "Sell, exchange or hold: the answer is usually in the numbers. If you'd like, we can run yours."
+    },
+    "C10": {
+      "ad": "Soft market",
+      "line": "A soft market doesn't mean you have to sell low. If you'd like a straight read on what your home would do today, we can run a comp."
+    },
+    "C11": {
+      "ad": "Wrong move",
+      "line": "Seeing the options side by side usually takes the worry out. If you'd like, we can lay out selling, renting and holding for your home."
+    },
+    "C12": {
+      "ad": "Just sell low",
+      "line": "Selling low isn't the only option in a soft market. If you'd like a straight read on what your home would do today, we can run a comp."
+    },
+    "C13": {
+      "ad": "Wait for rates",
+      "line": "Waiting has a cost too. If you'd like, we can run what waiting costs next to what selling now would net."
+    },
+    "C14": {
+      "ad": "Too early or too late",
+      "line": "Timing is where most of the money is. If you'd like, we can run the timing math for your home."
+    },
+    "C15": {
+      "ad": "Bad time to sell",
+      "line": "If you'd like, we can pull what actually sold near you recently, and for how much."
+    },
+    "C16": {
+      "ad": "Second opinion",
+      "line": "Happy to give your price a second, no-pressure look. Send us the number and the address and we'll tell you what we see."
+    },
+    "C17": {
+      "ad": "Trust or LLC",
+      "line": "Trusts and LLCs change how a sale works. We're happy to walk through it with you; confirm the legal points with your attorney."
+    },
+    "C18": {
+      "ad": "Kids don't want it",
+      "line": "When no one wants to move into the family home, selling, renting and keeping each work differently for taxes and timing. If it helps to talk it through, we're here."
+    },
+    "C19": {
+      "ad": "Prop 19 at 55",
+      "line": "Prop 19 lets eligible homeowners move their property-tax base within California. If you'd like us to walk through how it could apply to you, just say so."
+    },
+    "C20": {
+      "ad": "Moving in California",
+      "line": "Prop 19 may let you keep your property-tax base when you move within California. If you'd like us to walk through how it could apply to you, just say so."
+    },
+    "V1": {
+      "ad": "New to LA video",
+      "open": "Thanks for watching our video and grabbing the guide.",
+      "line": "LA can take a minute to feel like home. If you'd like our take on a neighborhood, or on renting versus buying for your situation, just ask."
+    },
+    "V2": {
+      "ad": "Downsizing video",
+      "subject": "Your guide to going smaller",
+      "open": "Thanks for watching our video and grabbing the guide.",
+      "line": "Going smaller is usually about using space better, not giving something up. If you'd like, we can run what your home would net next to what a smaller place would cost. Confirm the tax points with your CPA."
+    }
+  },
+  "middle": {
+    "curious": "We know most people are just curious, and that's great. We won't bombard you. If something in the guide raises a question, just reply to this email.",
+    "soon": "Sounds like a move could be on the horizon. Whenever it suits, we're happy to talk through timing, with no pressure either way. Just reply here."
+  }
+}
