@@ -78,7 +78,9 @@
         "/redondo-beach/"
       ],
       "source": "audit",
-      "status": "todo"
+      "status": "done",
+      "date": "2026-12-10",
+      "url": "/blog/manhattan-vs-hermosa-vs-redondo/"
     },
     {
       "n": 6,
@@ -216,6 +218,11 @@
       "title": "Is a Mar Vista duplex a good investment in 2026?",
       "url": "/blog/is-a-mar-vista-duplex-a-good-investment/",
       "date": "2026-11-05"
+    },
+    {
+      "title": "Manhattan Beach vs Hermosa vs Redondo: where to buy in the Beach Cities",
+      "url": "/blog/manhattan-vs-hermosa-vs-redondo/",
+      "date": "2026-12-10"
     }
   ],
   "parked": [
