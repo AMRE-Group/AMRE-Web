@@ -93,7 +93,9 @@
         "/westside/"
       ],
       "source": "dashboard #2 + audit #6 (merged)",
-      "status": "todo"
+      "status": "done",
+      "date": "2026-12-17",
+      "url": "/cash-and-flow/la-cap-rates-by-neighborhood/"
     },
     {
       "n": 7,
