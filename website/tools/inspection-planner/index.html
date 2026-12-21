@@ -278,23 +278,24 @@ footer{background:var(--dark);color:rgba(244,241,234,.7);padding:0 0 40px}
 <script>
 // Average LA prices (Dec 2026). General inspection follows Westside Home Inspections' published LA rate card
 // (priced by total sq ft; duplex/triplex/fourplex have their own base). Termite, mold, roof: AMRE's real La Salle quotes.
-// Sewer and pool: Westside rate card. Others: typical LA averages.
+// Sewer and pool: Westside rate card. Asbestos ($369 avg) and lead XRF ($568 avg): Angi Los Angeles cost data.
+// Chimney: LA inspectors $199-299. Structural: Westside LA structural inspection $750. HVAC: one LA service-call hour.
+// Solar: $150-350 typical (no LA-specific figure). Radon removed: rarely tested in LA.
 const ITEMS = [
   {tier:'req', id:'general', name:'General home inspection', why:'Structure, roof, electrical, plumbing, heating and cooling, appliances.', calc:'general', scales:true},
   {tier:'req', id:'termite', name:'Termite / wood-destroying organisms', why:'Active termites, dry rot, beetle and fungus damage.', base:225},
   {tier:'req', id:'sewer', name:'Sewer line camera', why:'Roots, cracks and collapsed pipe from house to street.', base:300},
   {tier:'rec', id:'mold', name:'Mold / air quality', why:'Near the coast, after water damage, or with allergies.', base:595, coast:true},
-  {tier:'rec', id:'asbestos', name:'Asbestos testing', why:'Homes built before 1980, especially before a remodel.', base:450, old:1980},
-  {tier:'rec', id:'lead', name:'Lead-based paint', why:'Homes built before 1978.', base:400, old:1978},
+  {tier:'rec', id:'asbestos', name:'Asbestos testing', why:'Homes built before 1980, especially before a remodel.', base:370, old:1980},
+  {tier:'rec', id:'lead', name:'Lead-based paint', why:'Homes built before 1978.', base:570, old:1978},
   {tier:'rec', id:'roof', name:'Roof specialist', why:'Roofs over 15 years old or with signs of leaks.', base:500},
   {tier:'rec', id:'permits', name:'Permit history & code check', why:'Confirms additions, ADUs and conversions were permitted.', base:0, label:'Included'},
   {tier:'rec', id:'hazard', name:'Flood & earthquake review', why:'We review the Natural Hazard Disclosure with you and get insurance quotes early.', base:0, label:'Included', coast:true},
-  {tier:'opt', id:'chimney', name:'Chimney', why:'Any working fireplace.', base:325},
-  {tier:'opt', id:'hvac', name:'HVAC specialist', why:'Older systems or no central air.', base:225},
+  {tier:'opt', id:'chimney', name:'Chimney', why:'Any working fireplace.', base:250},
+  {tier:'opt', id:'hvac', name:'HVAC specialist', why:'Older systems or no central air.', base:150},
   {tier:'opt', id:'pool', name:'Pool / spa', why:'Pumps, heaters, filters, safety fencing.', base:375},
-  {tier:'opt', id:'solar', name:'Solar', why:'Confirms it works and whether it is owned or leased.', base:225},
-  {tier:'opt', id:'radon', name:'Radon', why:'Rare in LA; homes with basements.', base:160},
-  {tier:'fol', id:'structural', name:'Structural engineer', why:'If there are cracks, uneven floors, or a hillside lot.', base:650},
+  {tier:'opt', id:'solar', name:'Solar', why:'Confirms it works and whether it is owned or leased.', base:250},
+  {tier:'fol', id:'structural', name:'Structural engineer', why:'If there are cracks, uneven floors, or a hillside lot.', base:750},
   {tier:'fol', id:'electric', name:'Electrician', why:'If the panel is old (Zinsco, Federal Pacific) or wiring is outdated.', base:0, label:'Free estimate'},
   {tier:'fol', id:'plumber', name:'Plumber', why:'If there are leaks, low pressure or galvanized pipes.', base:0, label:'Free estimate'},
   {tier:'fol', id:'remediation', name:'Mold remediation quote', why:'If moisture or mold turns up.', base:0, label:'Free estimate'},
