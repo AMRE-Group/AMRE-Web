@@ -37,6 +37,7 @@
 <meta name="geo.region" content="US-CA">
 <meta name="geo.placename" content="Los Angeles, California">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"SoftwareApplication","@id":"https://amre.group/tools/inspection-planner/#app","name":"Home Inspection Planner","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Pick the home inspections you need in Los Angeles, see an average cost for your home's size and send your plan to AMRE Real Estate Group.","url":"https://amre.group/tools/inspection-planner/","isAccessibleForFree":true,"inLanguage":"en-US","provider":{"@id":"https://amre.group/#organization"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
@@ -187,6 +188,14 @@ footer{background:var(--dark);color:rgba(244,241,234,.7);padding:0 0 40px}
 .ps .fine{font-size:.75rem;color:var(--muted);margin-top:10px}
 .ps .next{display:none;margin-top:16px;background:#fff;border:1px solid var(--pline);border-radius:12px;padding:14px;font-size:.88rem}
 .ps .next ol{margin:6px 0 0 18px;padding:0}
+.ps .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ps .consent{display:flex;gap:8px;align-items:flex-start;font-size:.75rem;color:var(--muted);margin:2px 0 8px;cursor:pointer;line-height:1.45}
+.ps .consent input{width:16px;height:16px;margin-top:2px;accent-color:var(--green);flex-shrink:0}
+.ps .consent a{text-decoration:underline}
+.ps .btn:disabled{opacity:.7;cursor:default}
+.ps .sendmsg{display:none;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--green)}
+.ps .sendmsg.show{display:block}
+.ps .sendmsg.bad{color:var(--coral)}
 .ps .ip-tip{margin-top:20px;font-size:.92rem;color:var(--muted)}
 .ps .ip-tip a{color:var(--green);text-decoration:underline}
 @media(max-width:900px){.ps .ip-main{grid-template-columns:1fr}.ps aside{position:static}.ps .home,.ps .home2{grid-template-columns:1fr 1fr}}
@@ -243,13 +252,16 @@ footer{background:var(--dark);color:rgba(244,241,234,.7);padding:0 0 40px}
       <div class="sub" id="count">average total</div>
       <ul class="lines" id="lines"></ul>
       <div class="contact">
-        <input id="name" type="text" placeholder="Your name">
-        <input id="email" type="email" placeholder="Email">
-        <input id="phone" type="tel" placeholder="Phone">
+        <input id="name" type="text" placeholder="Your name *" autocomplete="name">
+        <input id="email" type="email" placeholder="Email *" autocomplete="email">
+        <input id="phone" type="tel" placeholder="Phone" autocomplete="tel">
         <input id="dates" type="text" placeholder="When are you in town?">
+        <input id="company" type="text" name="company" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <label class="consent"><input type="checkbox" id="optin"> <span>I agree to be contacted by AMRE Real Estate Group by call, email and text about this request. <a href="/privacy-policy/">Privacy Policy</a>.</span></label>
       </div>
       <button class="btn" id="send">Send my plan to AMRE</button>
-      <div class="fine">Sends to Michael &amp; Ania. We reply within one business day with booked times and next steps. Estimates only, not a quote.</div>
+      <div class="sendmsg" id="sendmsg" role="status" aria-live="polite"></div>
+      <div class="fine">Sends to Michael &amp; Ania, with a copy to you. We reply within one business day. Estimates only, not a quote.</div>
       <div class="next" id="next"><b>What happens next</b>
         <ol><li>We confirm your list and book inspectors around your dates.</li><li>You get a calendar invite for each one.</li><li>Reports come to you and us; we walk you through them.</li><li>We call in specialists for anything flagged, then negotiate repairs or credits.</li></ol>
       </div>
@@ -349,26 +361,44 @@ function update(){
 ['sqft','units','year'].forEach(id => $(id).addEventListener('input', () => { $(id).classList.remove('bad'); update(); }));
 document.querySelectorAll('input[name=coast]').forEach(r => r.addEventListener('change', update));
 
+const EJ = {key:'yWt3TMJ6ysOrH3vH1', service:'service_rvg801y', lead:'template_nj0vzen', copy:'template_cjdukrm'};
+if (typeof emailjs !== 'undefined') { try { emailjs.init({publicKey: EJ.key}); } catch(e){} }
+const T0 = Date.now();
+function say(msg, bad){ const m=$('sendmsg'); m.textContent=msg; m.className='sendmsg show'+(bad?' bad':''); }
 $('send').addEventListener('click', () => {
   if (!ready()){
     ['sqft','units'].forEach(id => { if (!(+$(id).value > 0)) $(id).classList.add('bad'); });
     $('sqft').scrollIntoView({behavior:'smooth', block:'center'});
-    return;
+    return say('Enter square feet and units first.', true);
   }
+  const name = $('name').value.trim(), email = $('email').value.trim();
+  if (!name) { $('name').classList.add('bad'); return say('Add your name.', true); }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('email').classList.add('bad'); return say('Add a valid email.', true); }
+  if (!$('optin').checked) return say('Tick the box so we can contact you.', true);
+  if ($('company').value || Date.now() - T0 < 3000) { say('Sent. Check your inbox for a copy.'); $('next').style.display='block'; return; }
   const picked = [...document.querySelectorAll('#list input:checked')].map(b => ITEMS.find(i => i.id===b.dataset.id));
-  const body = [
-    `Property: ${$('addr').value || '(not given)'}`,
-    `Size: ${$('sqft').value} sq ft, ${$('units').value} unit(s), built ${$('year').value || 'unknown'}, near the coast: ${nearCoast() ? 'yes' : 'no'}`,
-    `In town: ${$('dates').value || '(not given)'}`,
-    `Name: ${$('name').value}  Email: ${$('email').value}  Phone: ${$('phone').value}`,
-    '', 'Inspections selected:',
-    ...picked.map(i => `- ${i.name}: ${i.label && !priceOf(i) ? i.label : 'avg ' + fmt(priceOf(i))}`),
-    '', `Average total: ${$('total').textContent}`
-  ].join('\n');
-  // Opens the visitor's email app addressed to Michael + Ania, cc team@amre.group.
-  location.href = 'mailto:michael.abraham@compass.com,ania.d@compass.com?cc=team@amre.group&subject=' + encodeURIComponent('Inspection plan: ' + ($('addr').value || 'new buyer')) + '&body=' + encodeURIComponent(body);
-  $('next').style.display = 'block';
+  const plan = picked.map(i => `• ${i.name}: ${i.label && !priceOf(i) ? i.label : 'avg ' + fmt(priceOf(i))}`).join('\n');
+  const params = {
+    to_name: name.split(' ')[0], to_email: email, full_name: name, email, reply_to: email,
+    phone: $('phone').value.trim() || 'Not provided',
+    in_town: $('dates').value.trim() || 'Not given',
+    address: $('addr').value.trim() || 'Address not given',
+    home_details: `${$('sqft').value} sq ft · ${$('units').value} unit${+$('units').value===1?'':'s'} · built ${$('year').value || 'unknown'} · near coast: ${nearCoast() ? 'yes' : 'no'}`,
+    plan, total: $('total').textContent, optin: 'Yes',
+    source: location.host + location.pathname
+  };
+  if (typeof emailjs === 'undefined') return say('Could not send. Please call (323) 719-8585.', true);
+  const btn = $('send'); btn.disabled = true; btn.textContent = 'Sending…';
+  emailjs.send(EJ.service, EJ.lead, params)
+    .then(() => emailjs.send(EJ.service, EJ.copy, params).catch(() => {}))
+    .then(() => {
+      btn.textContent = 'Plan sent ✓'; say('Sent to Michael & Ania. A copy is on its way to your inbox.');
+      $('next').style.display = 'block';
+      (window.dataLayer = window.dataLayer || []).push({event:'lead_submit', form_type:'inspection_plan'});
+    })
+    .catch(() => { btn.disabled = false; btn.textContent = 'Send my plan to AMRE'; say('Something went wrong. Please try again or call (323) 719-8585.', true); });
 });
+['name','email'].forEach(id => $(id).addEventListener('input', () => $(id).classList.remove('bad')));
 
 render();
 </script>
