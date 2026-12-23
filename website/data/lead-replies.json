@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-23",
   "note": "Auto-reply copy for AMRE Meta lead ads. Read by the Zap 'AMRE Meta leads to Michael email' (Code step). Keyed by the ad code at the start of the ad name (C02, V1...). W · copies use the same entry. Ads with no entry get their guide's default line.",
   "guides": {
     "prop-19": {
@@ -36,7 +36,9 @@
     "2072061363506381": "moving",
     "2473945353138386": "family-home",
     "1155954836849018": "soft-market",
-    "1464046681910994": "keep-or-sell"
+    "1464046681910994": "keep-or-sell",
+    "1186844677424187": "prop-19",
+    "1492005975684039": "family-home"
   },
   "ads": {
     "C01": {
@@ -129,6 +131,16 @@
       "subject": "Your guide to going smaller",
       "open": "Thanks for watching our video and grabbing the guide.",
       "line": "Going smaller is usually about using space better, not giving something up. If you'd like, we can run what your home would net next to what a smaller place would cost. Confirm the tax points with your CPA."
+    },
+    "V3": {
+      "ad": "Tax base moves video",
+      "open": "Thanks for watching our video and grabbing the Prop 19 guide.",
+      "line": "If you'd like to see your own numbers, reply with roughly where you'd move and we'll run an example. Confirm the tax points with your CPA."
+    },
+    "V4": {
+      "ad": "Home passes on video",
+      "open": "Thanks for watching our video and grabbing the family home guide.",
+      "line": "If your family is weighing what to do with a home, reply with the address and we'll put keeping, renting and selling side by side."
     }
   },
   "middle": {
