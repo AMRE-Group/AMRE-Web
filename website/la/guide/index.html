@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Los Angeles: the moving guide |&nbsp;AMRE</title>
+<meta name="description" content="Find your neighborhood, see the monthly cost, and test the street before you commit.">
+
+<meta name="author" content="AMRE Real Estate Group">
+
+<link rel="canonical" href="https://amre.group/la/guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome to Los Angeles: the moving guide">
+<meta property="og:description" content="Find your neighborhood, see the monthly cost, and test the street before you commit.">
+<meta property="og:image" content="https://amre.group/assets/img/mar-vista/neighborhood-hero.webp">
+<meta property="og:url" content="https://amre.group/la/guide/">
+<meta property="og:site_name" content="AMRE Real Estate Group">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Welcome to Los Angeles: the moving guide">
+<meta name="twitter:description" content="Find your neighborhood, see the monthly cost, and test the street before you commit.">
+<meta name="twitter:image" content="https://amre.group/assets/img/mar-vista/neighborhood-hero.webp">
+<link rel="stylesheet" href="/assets/css/amre.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+.nyla .hero .eyebrow{color:#ffd98a}
+.nyla .panel .ph{position:relative;aspect-ratio:21/8;max-width:100%;border-radius:16px;background-size:cover;background-position:center;margin-bottom:28px;display:flex;align-items:flex-end;padding:14px 18px;overflow:hidden}
+.nyla .panel .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,14,11,.55),transparent 55%)}
+.nyla .panel .ph span{position:relative;z-index:1;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.92);font-weight:600}
+.nyla .pacard{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.nyla .pacard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,20,.55),rgba(15,25,20,.9));z-index:0}
+.nyla .pacard>*{position:relative;z-index:1}
+.nyla .pacard{min-height:360px}
+.nyla .hero-ttl{width:fit-content;max-width:100%}
+.nyla .hero-ttl .sub{width:0;min-width:100%;max-width:none}
+.nyla .lead{font-size:clamp(1.18rem,1.7vw,1.32rem);line-height:1.6;color:var(--ink-2)}
+.nyla .hero-route{display:flex;align-items:center;gap:14px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);max-width:660px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);font-weight:600}
+.nyla .hero-route .dash{flex:1;border-top:1px dashed rgba(255,255,255,.4)}
+.nyla .hero-route .to{color:#ffd98a}
+/* subway bullets */
+.nyla .sb{--c:#0039A6;--t:#fff;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--t);font-family:var(--sans);font-weight:600;font-size:.9rem;flex:none;line-height:1}
+.nyla .sb.lg{width:46px;height:46px;font-size:1.3rem}
+/* translator */
+.nyla .tr-sec{background:var(--bone)}
+.nyla .tr{display:grid;grid-template-columns:330px 1fr;background:var(--card);border:1px solid var(--line-2);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -60px rgba(23,19,16,.45)}
+.nyla .picker{border-right:1px solid var(--line-2);padding:14px;background:var(--bone)}
+.nyla .picker .k{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-dk);font-weight:600;padding:12px 14px 10px}
+.nyla .pick{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:14px;padding:11px 14px;font:inherit;font-family:var(--sans);font-size:1rem;color:var(--ink);cursor:pointer;transition:.25s var(--ease)}
+.nyla .pick small{display:block;color:var(--mute);font-size:.82rem}
+.nyla .pick:hover{background:var(--bone-2)}
+.nyla .pick[aria-selected="true"]{background:var(--dark);color:#fff}
+.nyla .pick[aria-selected="true"] small{color:#ffd98a}
+.nyla .pick:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.nyla .panel{padding:clamp(28px,4vw,52px)}
+.nyla .from{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.nyla .panel h2{font-family:var(--serif);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:300;letter-spacing:-.03em;margin:18px 0 6px;color:var(--dark)}
+.nyla .panel .tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.8vw,1.4rem);color:var(--clay-dk);margin-bottom:28px}
+.nyla .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;border-top:1px solid var(--line);padding-top:26px}
+.nyla .facts h4{font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dark);font-weight:600;margin-bottom:6px}
+.nyla .facts p{color:var(--mute);font-size:.98rem}
+.nyla .meters{display:flex;gap:34px;flex-wrap:wrap;margin-top:28px;font-size:.8rem;color:var(--mute)}
+.nyla .dots{display:flex;gap:4px;margin-top:7px}
+.nyla .dots i{width:20px;height:6px;border-radius:3px;background:var(--bone-2)}
+.nyla .dots i.on{background:var(--clay)}
+.nyla .panel .guide{display:inline-flex;margin-top:26px;font-size:.8rem;font-weight:600;color:var(--dark);border-bottom:1px solid var(--clay);padding-bottom:3px}
+@media (prefers-reduced-motion:no-preference){.nyla .panel.swap{animation:nyfade .4s var(--ease)}@keyframes nyfade{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}}
+/* shifts */
+.nyla .shifts{background:var(--bone-2)}
+.nyla .g3{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nyla .mcard{background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:28px 26px;transition:.35s var(--ease)}
+.nyla .mcard:hover{transform:translateY(-5px);box-shadow:0 26px 60px -34px rgba(23,19,16,.4)}
+.nyla .mcard .was{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;text-decoration:line-through;text-decoration-color:var(--clay)}
+.nyla .mcard h4{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin:10px 0 8px;color:var(--dark)}
+.nyla .mcard p{font-size:.94rem;color:var(--mute)}
+/* cheat sheet */
+.nyla .cheat{background:var(--bone)}
+.nyla .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line-2);border-radius:20px}
+.nyla table{border-collapse:collapse;width:100%;min-width:680px}
+.nyla th,.nyla td{text-align:left;padding:18px 24px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.nyla th{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay-dk);font-weight:600}
+.nyla tr:last-child td{border-bottom:0}
+.nyla td .cell{display:flex;align-items:center;gap:12px}
+.nyla td.la{font-family:var(--serif);font-size:1.25rem;color:var(--dark)}
+.nyla td.m{color:var(--mute);font-size:.94rem}
+/* plan */
+.nyla .spot{background:var(--dark);color:var(--bone)}
+.nyla .spot .head h2{color:#fff}.nyla .spot .head p{color:rgba(244,241,234,.82)}.nyla .spot h2 em{color:var(--clay)}
+.nyla .tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border-top:1px solid rgba(255,255,255,.22)}
+.nyla .tl-item{padding:32px 26px 8px;border-right:1px solid rgba(255,255,255,.16);position:relative}
+.nyla .tl-item:last-child{border-right:none}
+.nyla .tl-item::before{content:"";position:absolute;top:-7px;left:26px;width:13px;height:13px;border-radius:50%;background:var(--clay)}
+.nyla .tl-item .when{font-family:var(--serif);font-style:italic;color:var(--clay);font-size:1.15rem}
+.nyla .tl-item h4{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin:8px 0 10px;color:#fff}
+.nyla .tl-item p{font-size:.92rem;color:rgba(244,241,234,.8)}
+.nyla .decide{background:var(--bone)}
+.nyla .decide-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,64px);align-items:end}
+.nyla .decide h2{font-size:clamp(2rem,4vw,3.2rem);font-weight:300;letter-spacing:-.03em;margin-top:18px}
+.nyla .decide p{color:var(--mute);font-size:1.05rem;margin-bottom:24px}
+.nyla .food{background:var(--bone-2)}
+.nyla .fd ul{list-style:none;margin:16px 0 18px;padding:0}
+.nyla .fd li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:.96rem}
+.nyla .fd li b{font-weight:600;color:var(--ink)}
+.nyla .fd li span{color:var(--mute);font-size:.86rem;text-align:right}
+.nyla .fd .tip{font-family:var(--serif);font-style:italic;color:var(--dark);font-size:1rem}
+.nyla .fd .tag{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-dk);font-weight:600}
+.nyla .fd-note{margin-top:28px;font-size:.8rem;color:var(--mute)}
+.nyla .fd-note a{color:var(--clay-dk);text-decoration:underline}
+@media(max-width:860px){.nyla .decide-in{grid-template-columns:1fr}}
+.nyla .pa{background:var(--bone)}
+.nyla .g2{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nyla .pacard{display:flex;flex-direction:column;background:var(--dark);color:var(--bone);border-radius:22px;padding:clamp(28px,3.4vw,44px);transition:.35s var(--ease);text-decoration:none}
+.nyla .pacard:hover{transform:translateY(-5px);box-shadow:0 26px 60px -34px rgba(23,19,16,.5)}
+.nyla .pacard .k{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#ffd98a;font-weight:600}
+.nyla .pacard h3{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:300;color:#fff;margin:14px 0 10px;letter-spacing:-.02em}
+.nyla .pacard h3 em{color:var(--clay)}
+.nyla .pacard p{color:rgba(244,241,234,.85);font-size:.98rem;margin-bottom:22px}
+.nyla .pacard .go{margin-top:auto;font-size:.8rem;font-weight:600;color:#fff;border-bottom:1px solid var(--clay);padding-bottom:3px;align-self:flex-start}
+@media(max-width:760px){.nyla .g2{grid-template-columns:1fr}}
+@media(max-width:960px){.nyla .g3{grid-template-columns:1fr}}
+@media(max-width:900px){.nyla .tl{grid-template-columns:1fr 1fr}.nyla .tl-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.16)}}
+@media(max-width:860px){
+  .nyla .tr{grid-template-columns:1fr}
+  .nyla .picker{border-right:0;border-bottom:1px solid var(--line-2);display:flex;overflow-x:auto;gap:6px}
+  .nyla .picker .k,.nyla .pick small{display:none}
+  .nyla .pick{flex:none;width:auto}
+}
+@media(max-width:640px){.nyla .facts{grid-template-columns:1fr}.nyla .tl{grid-template-columns:1fr}}
+</style>
+<meta name="robots" content="noindex,follow"><style>.nyla .was2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-dk);font-weight:600}.nyla .calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}.nyla .ctl label{display:flex;justify-content:space-between;font-size:1rem;margin:22px 0 8px;color:#fff}.nyla .ctl b{font-family:var(--serif);font-weight:400;font-size:1.4rem;color:#ffd98a}.nyla .ctl input{width:100%;accent-color:#ffc13c;height:28px}.nyla .out{background:#faf7f1;color:#1c3d31;border-radius:24px;padding:34px 36px}.nyla .out strong{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(3.2rem,7vw,5.6rem);line-height:1;letter-spacing:-.04em;margin:4px 0}.nyla .bar2{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:24px 0 16px}.nyla .bar2 i{transition:width .35s}.nyla #b-l,.nyla .out b.y{background:#ffc13c}.nyla #b-x,.nyla .out b.c{background:#e2683f}.nyla .out p{display:flex;align-items:center;gap:10px;margin-top:6px}.nyla .out p b{width:12px;height:12px;border-radius:50%}.nyla .out p em{margin-left:auto;font-style:normal;font-weight:600}.nyla .fine{font-size:.82rem;color:rgba(244,241,234,.75);margin-top:26px;max-width:80ch}.nyla .fine.dark{color:var(--mute)}
+.nyla .ticks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.nyla .ticks label{cursor:pointer;background:var(--card);border:1px solid var(--line-2);border-radius:18px;padding:24px;display:flex;gap:16px;transition:.3s}.nyla .ticks input{width:26px;height:26px;accent-color:#e2683f;flex:none;margin-top:4px}.nyla .ticks b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--dark)}.nyla .ticks label:has(:checked){background:#ffc13c;border-color:#ffc13c}.nyla .score{font-family:var(--serif);font-size:1.5rem;color:var(--dark);margin-top:24px}
+.nyla .split{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}.nyla .pic{min-height:560px;border-radius:24px;background:center 20%/cover}.nyla .spot .eyebrow{color:#ffd98a}.nyla .split h2{margin:16px 0 28px;font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;letter-spacing:-.03em}.nyla dl{display:grid;grid-template-columns:150px 1fr;gap:14px 20px}.nyla dt{font-family:var(--serif);font-size:1.3rem;color:var(--dark)}.nyla dd{color:var(--ink-2);margin:0;align-self:center}
+@media(max-width:860px){.nyla .calc,.nyla .split,.nyla .ticks{grid-template-columns:1fr}.nyla .pic{min-height:380px}.nyla dl{grid-template-columns:1fr;gap:2px}.nyla dd{margin-bottom:14px}.nyla .out{padding:26px}}</style></head>
+<body>
+<div id="amre-nav"><nav class="amre-static-nav" aria-label="Site" hidden><ul><li><a href="/">Home</a></li><li><a href="/buyers/">Buy</a></li><li><a href="/sellers/">Sell</a></li><li><a href="/cash-and-flow/">Cash &amp; Flow&nbsp;investing</a></li><li><a href="/westside/">Westside neighborhoods</a></li><li><a href="/beach-cities/">Beach Cities</a></li><li><a href="/market-reports/">Market reports</a></li><li><a href="/blog/">Journal</a></li><li><a href="/architectural-homes/">Architect realtor</a></li><li><a href="/about/">About AMRE</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/contact/">Contact</a></li></ul></nav></div>
+
+<!-- keeps the newsletter pop-up closed on this page (amre-newsletter.js otherModalOpen) --><i class="omh-back omh-on" style="display:none!important" aria-hidden="true"></i><main class="nyla">
+<section class="hero"><div class="hero-bg" style="background-image:url('/assets/img/mar-vista/neighborhood-hero.webp')"></div><div class="hero-scrim"></div><div class="wrap hero-in"><span class="eyebrow">The Los Angeles moving&nbsp;guide</span><div class="hero-ttl"><h1>Welcome to <em>Los&nbsp;Angeles.</em></h1><p class="sub">It’s a hundred small towns. Pick how you want to live, see what it costs, and test the street before you&nbsp;commit.</p></div><div class="hero-ctas"><a href="#finder" class="btn btn-fill">Find your neighborhood <span class="arrow">&rarr;</span></a><a href="#cost" class="btn btn-ghost">See what it costs <span class="arrow">&rarr;</span></a></div></div></section>
+<div class="marquee"><div class="marquee-track"><span>Walk to coffee and the beach → Venice</span><span>A yard and a Sunday market → Mar Vista</span><span>Ocean air, city services → Santa Monica</span><span>Hills, music and good coffee → Silver Lake</span><span>Old houses with character → West Adams</span><span>Walk to dinner, stay out late → West Hollywood</span><span>Quiet, polished streets → Beverly Hills</span><span>A harbor out front → Marina del Rey</span><span>Surf before work → Hermosa Beach</span><span>Lofts and galleries → Arts District</span><span aria-hidden="true">Walk to coffee and the beach → Venice</span><span aria-hidden="true">A yard and a Sunday market → Mar Vista</span><span aria-hidden="true">Ocean air, city services → Santa Monica</span><span aria-hidden="true">Hills, music and good coffee → Silver Lake</span><span aria-hidden="true">Old houses with character → West Adams</span><span aria-hidden="true">Walk to dinner, stay out late → West Hollywood</span><span aria-hidden="true">Quiet, polished streets → Beverly Hills</span><span aria-hidden="true">A harbor out front → Marina del Rey</span><span aria-hidden="true">Surf before work → Hermosa Beach</span><span aria-hidden="true">Lofts and galleries → Arts&nbsp;District</span></div></div>
+<section class="tr-sec" id="finder"><div class="wrap"><div class="head"><span class="eyebrow">The finder</span><h2>What do you want outside <em>your&nbsp;door?</em></h2><p>Pick one. We’ll show you where to look&nbsp;first.</p></div><div class="tr"><div class="picker" role="tablist" aria-label="What you want" id="picker"><div class="k">I want</div></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div></div></section>
+<section class="shifts" id="rent"><div class="wrap"><div class="head"><span class="eyebrow">Rent or buy</span><h2>Rent first, or <em>buy&nbsp;now?</em></h2></div><div class="g3"><div class="mcard"><span class="was2">Still learning the&nbsp;map</span><h4>Rent first</h4><p>Six to twelve months is usually enough to learn your commute and a few&nbsp;areas.</p></div><div class="mcard"><span class="was2">Staying five years or&nbsp;more</span><h4>Buy now</h4><p>You know the area and your down payment is ready. Compare rent with the full cost of&nbsp;owning.</p></div><div class="mcard"><span class="was2">Want help with the&nbsp;payment</span><h4>Buy a duplex</h4><p>Live in one half, rent the other. Tenant protections are strong here, so learn the building’s rules&nbsp;first.</p></div></div></div></section>
+<section class="spot" id="cost"><div class="wrap"><div class="head"><span class="eyebrow">The real number</span><h2>What a home costs <em>each&nbsp;month.</em></h2><p>Move the sliders.</p></div><div class="calc"><div class="ctl"><label for="c-p">Home price <b id="o-p"></b></label><input id="c-p" type="range" min="600000" max="5000000" step="50000" value="1500000"><label for="c-d">Down payment <b id="o-d"></b></label><input id="c-d" type="range" min="5" max="60" step="5" value="20"><label for="c-r">Loan rate <b id="o-r"></b></label><input id="c-r" type="range" min="4" max="9" step="0.125" value="6.5"></div><div class="out"><span>About</span><strong id="o-t" aria-live="polite"></strong><span>a month, before insurance and&nbsp;upkeep</span><div class="bar2"><i id="b-l"></i><i id="b-x"></i></div><p><b class="y"></b>Loan <em id="o-l"></em></p><p><b class="c"></b>Property tax <em id="o-x"></em></p></div></div><p class="fine">An illustration, not a quote or a loan offer. 30-year fixed loan, property tax at about 1.2% of the price a year. Mortgage insurance, HOA dues, insurance and upkeep are&nbsp;extra.</p></div></section>
+<section class="pa" id="street"><div class="wrap"><div class="head"><span class="eyebrow">Read the block</span><h2>Test the street before <em>you&nbsp;commit.</em></h2><p>Two streets over can mean a different commute, noise level and price. Tick these&nbsp;off.</p></div><div class="ticks"><label><input type="checkbox"><span><b>8&nbsp;AM</b>Drive the commute, then again at 6&nbsp;PM.</span></label><label><input type="checkbox"><span><b>Saturday night</b>Go back and&nbsp;listen.</span></label><label><input type="checkbox"><span><b>After dinner</b>Look for&nbsp;parking.</span></label><label><input type="checkbox"><span><b>On foot</b>Walk to get your&nbsp;coffee.</span></label><label><input type="checkbox"><span><b>Next door</b>Look up what could be built&nbsp;there.</span></label><label><input type="checkbox"><span><b>Your quote</b>Price the insurance before you&nbsp;offer.</span></label></div><p class="score" id="score" aria-live="polite">0 of 6&nbsp;done</p></div></section>
+<section class="shifts" id="architect"><div class="wrap split"><div class="pic" style="background-image:url(/la/michael.jpg)"></div><div><span class="eyebrow">Michael’s four questions</span><h2>Look at the house like <em>an&nbsp;architect.</em></h2><dl><dt>Light</dt><dd>Which way do the main rooms face, and what blocks the&nbsp;sun?</dd><dt>Structure</dt><dd>Has the foundation been bolted or retrofitted for earthquakes?</dd><dt>Permits</dt><dd>Were the additions and the garage conversion permitted?</dd><dt>Room to grow</dt><dd>Could the lot take an addition or a small second&nbsp;home?</dd></dl></div></div></section>
+<section class="spot" id="plan"><div class="wrap"><div class="head"><span class="eyebrow">The 90-day move</span><h2>From “maybe” to <em>moved&nbsp;in.</em></h2></div><div class="tl"><div class="tl-item"><span class="when">90 days out</span><h4>Shortlist by commute</h4><p>Map your work address, then narrow to two or three neighborhoods.</p></div><div class="tl-item"><span class="when">60 days out</span><h4>One scouting weekend</h4><p>A Saturday morning and a Tuesday evening in&nbsp;each.</p></div><div class="tl-item"><span class="when">30 days out</span><h4>Rent or buy</h4><p>Get pre-approved with a California lender, or lease in your top pick&nbsp;first.</p></div><div class="tl-item"><span class="when">After you land</span><h4>Make it official</h4><p>Once you’re a resident, get a California license within 10 days and register your car within&nbsp;20.</p></div></div></div></section>
+<section class="decide" id="talk"><div class="wrap decide-in"><div><span class="eyebrow">Next step</span><h2>Want a short list of streets <em>that&nbsp;fit?</em></h2></div><div><p>Send us your monthly budget, where you need to be each day, and how long you expect to stay. No call unless you ask for&nbsp;one.</p><a href="mailto:team@amre.group?subject=Moving%20to%20Los%20Angeles" class="btn btn-ink">Email Michael &amp; Ania <span class="arrow">&rarr;</span></a></div></div></section>
+<section class="cheat" style="padding-top:0"><div class="wrap"><p class="fine dark">Michael Abraham, DRE# 02242095, (323) 719-8585. Ania de Pourbaix, DRE# 01891438, (310) 270-3879. AMRE Group at Compass. Updated December 2026. General information, not tax, legal, lending or investment advice; confirm with your own advisers. Compass is a real estate broker licensed by the State of California and abides by Equal Housing Opportunity laws.</p></div></section>
+</main>
+
+<div id="amre-footer"><div class="amre-static-foot" hidden><ul><li><a href="/santa-monica/">Santa Monica</a></li><li><a href="/venice/">Venice</a></li><li><a href="/mar-vista/">Mar Vista</a></li><li><a href="/culver-city/">Culver City</a></li><li><a href="/playa-vista/">Playa Vista</a></li><li><a href="/marina-del-rey/">Marina del Rey</a></li><li><a href="/west-los-angeles/">West Los Angeles</a></li><li><a href="/cheviot-hills/">Cheviot Hills</a></li><li><a href="/brentwood/">Brentwood</a></li><li><a href="/pacific-palisades/">Pacific Palisades</a></li><li><a href="/westwood/">Westwood</a></li><li><a href="/beverly-hills/">Beverly Hills</a></li><li><a href="/bel-air/">Bel Air</a></li><li><a href="/west-adams/">West Adams</a></li><li><a href="/manhattan-beach/">Manhattan Beach</a></li><li><a href="/hermosa-beach/">Hermosa Beach</a></li><li><a href="/redondo-beach/">Redondo Beach</a></li><li><a href="/el-segundo/">El Segundo</a></li></ul><p>AMRE Real Estate Group at Compass&nbsp;· 9454 Wilshire Blvd, Suite 100, Beverly Hills, CA 90212&nbsp;· (323) 719-8585&nbsp;· Michael Abraham, REALTOR® &amp; licensed architect, DRE# 02242095&nbsp;· Ania De Pourbaix, REALTOR®, DRE#&nbsp;01891438</p></div></div>
+
+<script>(function(){var H=[{"want": "Walk to coffee and the beach", "la": "Venice", "img": "/assets/img/venice/neighborhood-hero.webp", "url": "/venice/", "pa": "/venice/perfect-afternoon/", "tag": "Low-rise, creative, and out on foot.", "love": "Abbot Kinney shops, the canals, and the sand at the end of the street.", "know": "Lots are small and parking is tight. Early-summer mornings start grey near the water.", "home": "Bungalows and modern infill.", "also": "Ocean Park, Mar Vista", "a": 5, "b": 5, "n": 4}, {"want": "A yard and a Sunday market", "la": "Mar Vista", "img": "/assets/img/mar-vista/neighborhood-hero.webp", "url": "/mar-vista/", "pa": "", "tag": "Front yards, hills, and a farmers market.", "love": "The Sunday market on Grand View, with Downtown Culver City a short drive away for dinner.", "know": "You’ll drive to most things. The hill streets have the views.", "home": "Mid-century and Craftsman houses, often with room for a second unit.", "also": "Culver City, Cheviot Hills", "a": 3, "b": 4, "n": 2}, {"want": "Ocean air, city services", "la": "Santa Monica", "img": "/assets/img/santa-monica/neighborhood-hero.webp", "url": "/santa-monica/", "pa": "", "tag": "Tree-lined streets, minutes from the water.", "love": "Montana Avenue shops, the Wednesday farmers market, and a park along the bluff.", "know": "It’s its own city, with its own rules. Summer mornings run cool and hazy.", "home": "Condos south and houses north of Wilshire. The E Line runs to Downtown.", "also": "Brentwood, Pacific Palisades", "a": 4, "b": 5, "n": 3}, {"want": "Hills, music and good coffee", "la": "Silver Lake", "img": "/assets/img/silver-lake/neighborhood-hero.webp", "url": "", "pa": "", "tag": "Creative, caffeinated, and a little hilly.", "love": "The reservoir loop in the morning, Sunset Junction on the weekend.", "know": "Steep streets and public stairways. Views usually come with stairs.", "home": "Hillside homes, many from the mid-century.", "also": "Echo Park, Los Feliz", "a": 3, "b": 1, "n": 4}, {"want": "Old houses with character", "la": "West Adams", "img": "/assets/img/west-adams/neighborhood-hero.webp", "url": "/west-adams/", "pa": "/west-adams/perfect-afternoon/", "tag": "Historic homes and new tables.", "love": "Blocks of Craftsman and Victorian homes, and chef-driven restaurants along Adams.", "know": "The feel changes block to block, so see it street by street.", "home": "Restored historic homes, with E Line stations nearby.", "also": "Jefferson Park, Mid-City", "a": 3, "b": 1, "n": 3}, {"want": "Walk to dinner, stay out late", "la": "West Hollywood", "img": "/assets/img/west-hollywood/neighborhood-hero.webp", "url": "", "pa": "", "tag": "The city’s most walkable night out.", "love": "The Design District and the Sunset Strip: galleries, showrooms and rooftops.", "know": "It’s its own city inside LA. Parking rules are strict, so read the signs.", "home": "Condos and duplexes.", "also": "Beverly Grove, Hollywood Hills", "a": 5, "b": 2, "n": 5}, {"want": "Quiet, polished streets", "la": "Beverly Hills", "img": "/assets/img/beverly-hills/neighborhood-hero.webp", "url": "/beverly-hills/", "pa": "", "tag": "Private, and immaculately kept.", "love": "Grand residential streets, Rodeo Drive, and a city with its own services.", "know": "Prices start higher, and exterior changes can need design review.", "home": "Homes in the flats, and a short drive up to the hills for views.", "also": "Bel Air, Holmby Hills", "a": 3, "b": 2, "n": 3}, {"want": "A harbor out front", "la": "Marina del Rey", "img": "/marina-del-rey/img/hero.jpg", "url": "/marina-del-rey/", "pa": "", "tag": "High-rise living on the water.", "love": "A promenade for runs and rides, and sunsets over the boats.", "know": "Much of the land is leased from the county. Ask about it before you buy.", "home": "Full-service condos and rentals.", "also": "Playa Vista, Playa del Rey", "a": 3, "b": 4, "n": 2}, {"want": "Surf before work", "la": "Hermosa Beach", "img": "/hermosa-beach/img/hero.jpg", "url": "/hermosa-beach/", "pa": "", "tag": "A beach town, all year.", "love": "The Strand, volleyball on the sand, and Pier Avenue at night.", "know": "Lots are compact, and summer weekends are busy.", "home": "Walk-street houses and beach cottages.", "also": "Manhattan Beach, El Segundo", "a": 4, "b": 5, "n": 4}, {"want": "Lofts and galleries", "la": "Arts District", "img": "/relocating-from-new-york/img/hoods/arts-district-hero.jpg", "url": "", "pa": "", "tag": "Warehouses, turned into homes.", "love": "Galleries, breweries, and restaurants in old loading docks.", "know": "Grittier edges, and little green space.", "home": "Big open loft floor plans, a short hop from Downtown offices.", "also": "Historic Core, Little Tokyo", "a": 4, "b": 1, "n": 4}];var $=function(i){return document.getElementById(i)},K=$('picker'),P=$('panel');
+function dots(n){for(var s='<span class="dots">',i=1;i<=5;i++)s+='<i class="'+(i<=n?'on':'')+'"></i>';return s+'</span>'}
+function show(i,an){var h=H[i];[].forEach.call(K.querySelectorAll('.pick'),function(b,j){b.setAttribute('aria-selected',j===i)});
+P.innerHTML='<div class="ph" style="background-image:url(\''+h.img+'\')"><span>'+h.la+'</span></div><div class="from">Look first at</div><h2>'+h.la+'</h2><p class="tag">'+h.tag+'</p><div class="facts"><div><h4>What you’ll love</h4><p>'+h.love+'</p></div><div><h4>Know before you go</h4><p>'+h.know+'</p></div><div><h4>The homes</h4><p>'+h.home+'</p></div><div><h4>Also tour</h4><p>'+h.also+'</p></div></div><div class="meters"><div>Walkability'+dots(h.a)+'</div><div>Beach access'+dots(h.b)+'</div><div>Nightlife'+dots(h.n)+'</div></div>'+(h.url?'<a class="guide" style="margin-right:22px" href="'+h.url+'">Read the '+h.la+' guide &rarr;</a>':'')+(h.pa?'<a class="guide" href="'+h.pa+'">Spend a perfect afternoon &rarr;</a>':'');
+if(an){P.classList.remove('swap');void P.offsetWidth;P.classList.add('swap')}}
+H.forEach(function(h,i){var b=document.createElement('button');b.type='button';b.className='pick';b.setAttribute('role','tab');b.innerHTML='<span>'+h.want+'<small>&rarr; '+h.la+'</small></span>';b.onclick=function(){show(i,1)};K.appendChild(b)});show(0);
+function m(n){return '$'+Math.round(n).toLocaleString('en-US')}
+function calc(){var p=+$('c-p').value,d=+$('c-d').value,r=+$('c-r').value/1200,L=p*(1-d/100),l=L*r/(1-Math.pow(1+r,-360)),x=p*.012/12;$('o-p').textContent=m(p);$('o-d').textContent=d+'% · '+m(p*d/100);$('o-r').textContent=$('c-r').value+'%';$('o-t').textContent=m(Math.round((l+x)/50)*50);$('o-l').textContent=m(l);$('o-x').textContent=m(x);$('b-l').style.width=100*l/(l+x)+'%';$('b-x').style.width=100*x/(l+x)+'%'}
+['c-p','c-d','c-r'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
+var T=document.querySelectorAll('.ticks input');[].forEach.call(T,function(t){t.addEventListener('change',function(){var n=[].filter.call(T,function(q){return q.checked}).length;$('score').textContent=n===6?'All six done. You know this street.':n+' of 6 done'})})})();</script>
+<script src="/assets/js/amre-chrome.js?v=20261101" defer></script>
+</body>
+</html>
