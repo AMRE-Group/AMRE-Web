@@ -107,7 +107,9 @@
         "/venice/"
       ],
       "source": "audit",
-      "status": "todo"
+      "status": "done",
+      "date": "2026-12-24",
+      "url": "/blog/how-to-choose-a-realtor-in-venice/"
     },
     {
       "n": 8,
@@ -225,6 +227,11 @@
       "title": "Manhattan Beach vs Hermosa vs Redondo: where to buy in the Beach Cities",
       "url": "/blog/manhattan-vs-hermosa-vs-redondo/",
       "date": "2026-12-10"
+    },
+    {
+      "title": "How to choose a realtor in Venice (and what to ask)",
+      "url": "/blog/how-to-choose-a-realtor-in-venice/",
+      "date": "2026-12-24"
     }
   ],
   "parked": [
