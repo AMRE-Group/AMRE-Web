@@ -20,7 +20,9 @@
   var TEMPLATES = {
     contact:   { lead: 'template_9y2zh4b', user: 'template_xwvinyi' },
     valuation: { lead: 'template_p5rtsi8', user: 'template_8h3fkqu' },
-    buyer:     { lead: 'template_s7ggyxb', user: 'template_9jgb96g' }
+    buyer:     { lead: 'template_s7ggyxb', user: 'template_9jgb96g' },
+    // Guide request page (/get/): "Here's your guide" auto-reply, same lead alert as contact
+    guide:     { lead: 'template_9y2zh4b', user: 'template_5vceppm' }
   };
 
   function initEmailJS(){
@@ -86,6 +88,8 @@
       // Auto-reply templates must use {{user_message}}, never {{message}}.
       user_message:  msg || 'You didn’t include a message — no problem, I’ll follow up with a few questions.',
       notes:         data.notes || '',
+      guide_name:    data.guide_name || '',
+      guide_url:     data.guide_url || '',
       inquiry_type:  data.inquiry_type || 'Not specified',
       address:       data.address || '',
       property_type: data.property_type || '',
