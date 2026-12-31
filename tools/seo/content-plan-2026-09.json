@@ -122,7 +122,9 @@
         "/culver-city/"
       ],
       "source": "audit",
-      "status": "todo"
+      "status": "done",
+      "date": "2026-12-31",
+      "url": "/blog/adu-on-r2-lot-culver-city-mar-vista/"
     },
     {
       "n": 9,
