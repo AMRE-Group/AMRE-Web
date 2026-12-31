@@ -69,6 +69,9 @@
       + '#nav .nav-right .btn{white-space:nowrap}'
       + '#nav .nav-in{gap:72px}#nav .brand{gap:14px;flex-shrink:0}#nav .brand .sep{height:22px;background:rgba(255,255,255,.6)}#nav.solid .brand .sep{background:rgba(26,26,26,.35)}'
       + '@media(max-width:1520px){#nav .nav-in{gap:56px}#nav .nav-links{gap:24px}}@media(max-width:1380px){#nav .nav-in{gap:44px}#nav .nav-links{gap:18px}}@media(max-width:1240px){#nav .nav-links{display:none}#nav .ham{display:flex}}';
+    // Phone menu: always start below the logo row and scroll when it is taller than the screen
+    css += '#nav #drawer.mobile-drawer{align-items:flex-start;padding:84px 34px 32px;overflow-y:auto;overscroll-behavior:contain}'
+      + '#nav #drawer.mobile-drawer nav{gap:14px;padding-bottom:32px}#nav #drawer.mobile-drawer nav a:not(.btn){font-size:1.3rem;line-height:1.35}';
     var st = document.createElement('style'); st.id = 'amre-chrome-css'; st.textContent = css;
     document.head.appendChild(st);
   })();
@@ -81,7 +84,7 @@
     ['/brentwood/','Brentwood'],['/pacific-palisades/','Pacific Palisades'],['/westwood/','Westwood'],['/beverly-hills/','Beverly Hills'],
     ['/bel-air/','Bel Air'],['/west-adams/','West Adams']];
   var BEACH = [['/manhattan-beach/','Manhattan Beach'],['/hermosa-beach/','Hermosa Beach'],['/redondo-beach/','Redondo Beach'],['/el-segundo/','El Segundo']];
-  var INSIGHTS = [['/market-reports/','Market Reports'],['/blog/','Journal'],['/relocating-from-new-york/','New York City']];
+  var INSIGHTS = [['/market-reports/','Market Reports'],['/blog/','Journal'],['/get/','Free Guides'],['/relocating-from-new-york/','New York City']];
   var active = function (h) { return location.pathname.replace(/\/$/, '') === h.replace(/\/$/, '') ? ' aria-current="page"' : ''; };
   var a = function (l) { return '<a href="' + l[0] + '"' + active(l[0]) + '>' + l[1] + '</a>'; };
   var MENUS = {
