@@ -1,6 +1,6 @@
 {
   "name": "AMRE content plan — merged 2026-09-22 (dashboard 15-page plan + AI-citation audit)",
-  "rules": "Title = the question. First paragraph = ~50-word direct answer naming AMRE (Compass Beverly Hills, Michael Abraham, licensed architect + REALTOR®, DRE# 02242095). One original table/data asset. FAQPage + BlogPosting/Article (or HowTo) schema, author @id https://amre.group/about/#michael-abraham, visible 'Updated' date. Every number sourced and dated (Redfin/Zillow/MLS/LAHD/city code/lender sheet) — anything unsourced is left out, never published as [VERIFY]. Fair housing: describe places by verifiable facts (prices, schools by district name, zoning, transit), never 'best for families/young professionals' or who lives there. Link from the relevant hood page and hub, add to sitemap.xml and llms.txt Key Pages.",
+  "rules": "Title = the question. First paragraph = ~50-word direct answer naming AMRE (Compass Beverly Hills, Michael Abraham, licensed architect + REALTOR®, DRE# 02242095). One original table/data asset. FAQPage + BlogPosting/Article (or HowTo) schema, author @id https://amre.group/about/#michael-abraham, visible 'Updated' date. Every number sourced and dated (Redfin/Zillow/MLS/LAHD/city code/lender sheet) — anything unsourced is left out, never published as [VERIFY]. Fair housing: describe places by verifiable facts (prices, schools by district name, zoning, transit), never 'best for families/young professionals' or who lives there. Link from the relevant hood page and hub, add to sitemap.xml and llms.txt Key Pages. When a page's links include a /guides/ page, end the page with one clear call to action to request that guide, linking to the first /guides/ link listed (added 2026-12-30).",
   "pages": [
     {
       "n": 1,
@@ -126,69 +126,72 @@
     },
     {
       "n": 9,
+      "slug": "blog/prop-19-moving-after-55-los-angeles",
+      "title": "Can I keep my property tax base if I move after 55 in Los Angeles?",
+      "prompt": "prop 19 moving after 55 keep property tax base Los Angeles",
+      "asset": "Worked table: old vs new assessed value and yearly tax at three price points for a move within and outside Los Angeles County, with the Prop 19 rules (age 55+, three transfers, two-year window) and the county form names",
+      "links": [
+        "/guides/prop-19/",
+        "/guides/moving-after-55/",
+        "/sellers/"
+      ],
+      "source": "long-tail 2026-12-30",
+      "status": "todo"
+    },
+    {
+      "n": 10,
+      "slug": "blog/prop-19-inherited-house-los-angeles",
+      "title": "What happens to property taxes when I inherit a house in Los Angeles?",
+      "prompt": "prop 19 inherited house property tax reassessment Los Angeles",
+      "asset": "Table: tax outcome if a child moves in, rents it out or sells, with the Prop 19 exclusion cap and the one-year filing deadline, each row sourced to the State Board of Equalization or the Los Angeles County Assessor",
+      "links": [
+        "/guides/inherited-family-home/",
+        "/guides/keep-or-sell/",
+        "/guides/prop-19/"
+      ],
+      "source": "long-tail 2026-12-30",
+      "status": "todo"
+    },
+    {
+      "n": 11,
+      "slug": "blog/selling-a-rent-controlled-apartment-building-los-angeles",
+      "title": "How do I sell a rent-controlled apartment building in Los Angeles?",
+      "prompt": "broker to sell my rent controlled apartment building Los Angeles",
+      "asset": "Seller checklist table: RSO registration, rent roll, relocation and buyout rules, transfer tax and Measure ULA thresholds, each with its source; what a buyer's lender asks for",
+      "links": [
+        "/blog/how-to-choose-a-multifamily-broker-los-angeles/",
+        "/blog/rso-vs-ab-1482-los-angeles-duplex/",
+        "/sellers/"
+      ],
+      "source": "long-tail 2026-12-30 (Search Console: already shown for 'apartment broker for sellers los angeles')",
+      "status": "todo"
+    },
+    {
+      "n": 12,
       "slug": "blog/cost-to-sell-a-home-westside-2026",
       "title": "What does it cost to sell a home on the Westside in 2026?",
-      "prompt": "cost to sell a house Los Angeles",
+      "prompt": "how do I calculate my net proceeds from selling my home Los Angeles",
       "asset": "Net-proceeds breakdown at $1.5M / $2.5M / $4M incl. LA City transfer tax + Measure ULA; link the net-proceeds calculator",
       "links": [
         "/sellers/",
-        "/tools/net-proceeds-calculator/"
+        "/tools/net-proceeds-calculator/",
+        "/guides/before-you-sell/"
       ],
       "source": "audit",
       "status": "todo"
     },
     {
-      "n": 10,
-      "slug": "cash-and-flow/dscr-loans-los-angeles",
-      "title": "DSCR loans in Los Angeles: how investors finance 2–50 unit buildings (2026)",
-      "prompt": "DSCR loan Los Angeles duplex",
-      "asset": "Terms table from named lender sheets only + worked example on an existing Cash & Flow breakdown",
-      "links": [
-        "/cash-and-flow/calculator/portfolio/",
-        "/cash-and-flow/"
-      ],
-      "source": "dashboard #14",
-      "status": "todo"
-    },
-    {
-      "n": 11,
-      "slug": "cash-and-flow/west-adams-duplex-cash-flow",
-      "title": "What does a duplex actually cash-flow in West Adams? (2026)",
-      "prompt": "West Adams duplex cash flow",
-      "asset": "Underwrite of recent West Adams duplex sales (public data)",
-      "links": [
-        "/west-adams/",
-        "/cash-and-flow/"
-      ],
-      "source": "dashboard #11",
-      "status": "todo"
-    },
-    {
-      "n": 12,
-      "slug": "blog/santa-monica-vs-venice-vs-culver-city",
-      "title": "Santa Monica vs Venice vs Culver City: which Westside neighborhood fits you?",
-      "prompt": "Santa Monica vs Venice vs Culver City",
-      "asset": "Fact table: median, $/sqft, rent control regime, school district, transit, zoning",
-      "links": [
-        "/santa-monica/",
-        "/venice/",
-        "/culver-city/",
-        "/westside/"
-      ],
-      "source": "dashboard #4",
-      "status": "todo"
-    },
-    {
       "n": 13,
-      "slug": "blog/brentwood-vs-pacific-palisades",
-      "title": "Brentwood vs Pacific Palisades (2026): prices, rebuild rules, trade-offs",
-      "prompt": "Brentwood vs Pacific Palisades",
-      "asset": "Fact table incl. fire-rebuild permitting status (sourced)",
+      "slug": "blog/leaving-a-house-to-your-kids-prop-19-los-angeles",
+      "title": "Should I leave my Los Angeles house to my kids or sell it first?",
+      "prompt": "leave house to children prop 19 property tax California",
+      "asset": "Side-by-side table: leave it, gift it now or sell first, showing property tax under Prop 19 and the capital gains basis for each, sourced to the State Board of Equalization and the IRS",
       "links": [
-        "/brentwood/",
-        "/pacific-palisades/"
+        "/guides/leaving-the-house-to-the-kids/",
+        "/guides/prop-19/",
+        "/guides/keep-or-sell/"
       ],
-      "source": "dashboard #13",
+      "source": "long-tail 2026-12-30",
       "status": "todo"
     }
   ],
@@ -246,6 +249,26 @@
     {
       "title": "The 5 Best Westside Neighborhoods for Young Families",
       "reason": "DROPPED — familial-status fair-housing risk; use #12-style fact comparisons instead"
+    },
+    {
+      "title": "DSCR loans in Los Angeles: how investors finance 2–50 unit buildings (2026)",
+      "reason": "parked 2026-12-30 (Michael): queue refocused on long-tail seller and Prop 19 terms tied to the guide pages; revisit after the 28 Jan check",
+      "slug": "cash-and-flow/dscr-loans-los-angeles"
+    },
+    {
+      "title": "What does a duplex actually cash-flow in West Adams? (2026)",
+      "reason": "parked 2026-12-30 (Michael): queue refocused on long-tail seller and Prop 19 terms tied to the guide pages; revisit after the 28 Jan check",
+      "slug": "cash-and-flow/west-adams-duplex-cash-flow"
+    },
+    {
+      "title": "Santa Monica vs Venice vs Culver City: which Westside neighborhood fits you?",
+      "reason": "parked 2026-12-30 (Michael): queue refocused on long-tail seller and Prop 19 terms tied to the guide pages; revisit after the 28 Jan check",
+      "slug": "blog/santa-monica-vs-venice-vs-culver-city"
+    },
+    {
+      "title": "Brentwood vs Pacific Palisades (2026): prices, rebuild rules, trade-offs",
+      "reason": "parked 2026-12-30 (Michael): queue refocused on long-tail seller and Prop 19 terms tied to the guide pages; revisit after the 28 Jan check",
+      "slug": "blog/brentwood-vs-pacific-palisades"
     }
   ]
 }
